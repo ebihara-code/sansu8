@@ -233,6 +233,10 @@ table.xt td.xl{color:var(--blue);font-weight:900;font-size:18px}
 .cat.am{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:86px;background:#E8902A;border-color:#E8902A;color:#fff;box-shadow:0 4px 0 #B86A12}
 .cat.am svg{color:#fff}.cat.am small{color:#fff;opacity:.92}
 .cat.am:active{box-shadow:0 1px 0 #B86A12}
+.cat.k7{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:86px;background:#6A4CB8;border-color:#6A4CB8;color:#fff;box-shadow:0 4px 0 #4A338A}
+.cat.k7 svg{color:#fff}.cat.k7 small{color:#fff;opacity:.9}
+.cat.k7:active{box-shadow:0 1px 0 #4A338A}
+.k7b{display:inline-block;margin:0 8px;padding:1px 10px;border-radius:999px;background:#6A4CB8;color:#fff;font-size:13px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
 .amcard{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:22px 22px 18px;max-width:640px;margin:18px auto}
 .amcard h2{margin:0 0 2px;font-size:26px}
 .amsub{margin:0 0 12px;color:var(--muted);font-size:16px}
@@ -569,12 +573,16 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="6"/><circle cx="14" cy="14" r="2" style="fill:currentColor;stroke:none"/><circle cx="26" cy="14" r="2" style="fill:currentColor;stroke:none"/><circle cx="20" cy="20" r="2" style="fill:currentColor;stroke:none"/><circle cx="14" cy="26" r="2" style="fill:currentColor;stroke:none"/><circle cx="26" cy="26" r="2" style="fill:currentColor;stroke:none"/></svg>
         <span><b>ぜんぶ まぜる（5もん）</b><small>本番と おなじ わりあいで でるよ</small></span>
       </button>
+      <button class="cat k7" data-cat="kyu7" type="button">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35h8v-7h8v-7h8v-7h6"/><path d="M13 4.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z" style="fill:currentColor;stroke:none"/></svg>
+        <span><b>7きゅうに ちょうせん（5もん）</b><small>5ねんせいの もんだい（しょうすう・めんせき・へいきん など）</small></span>
+      </button>
     </div>
 
     <details class="parent">
       <summary>おうちの方へ</summary>
       <p>「本番と おなじ 30もん」は、本番と同じ出題の配分（計算12問、数と単位3問、文章題、円と三角形、グラフ、面積・図形、特有問題）で30問を出します。本番レベル固定で、50分のタイマーが動きます。解いている間は丸つけをせず、最後にまとめて結果と分野ごとの正答数を出します。「あとで とく」で飛ばした問題は、最後にもう一度出ます。50分を過ぎても続けられ、50分の時点までの正答数も記録します。</p>
-      <p>「ぜんぶ まぜる」も同じ配分から5問を選んで出します。分度器の操作・作図・記述式の式は、紙で練習してください。</p>
+      <p>「ぜんぶ まぜる」も同じ配分から5問を選んで出します（7級の問題をまぜる設定のときは、そのうち1問が7級の問題になります）。分度器の操作・作図・記述式の式は、紙で練習してください。</p>
       <p>「えらぶ」にしたときの まちがいの選択肢は、実際に多い間違いにしてあります。面積を縦と横の足し算で出す、正方形の周りの長さと面積を取り違える、0.1と0.01の個数をそのまま足す、598秒を100で区切って5分98秒とする、分の「0」を書き落とす、といったものです。</p>
       <p>まちがえると「たしかめかた」が出ます。一緒に読むと、本番での見直しの手順にそのままつながります。数字は毎回変わるので、同じ種類を何度でも練習できます。</p>
       <p>問題の下の「メモ」欄には、指やApple Pencilで筆算を書けます。ます目があるので位をそろえやすく、本番で問題用紙の余白に筆算を書く練習にもなります。</p>
@@ -592,6 +600,8 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
       <label class="opt-row"><input type="checkbox" id="optFrame" checked> わり算・かけ算・小数のたし算ひき算では、メモ欄に筆算の形（数字の並びと線）をうすく出す。外すと、筆算を自分で並べるところから練習できます。</label>
           <p>「けいさんタイムアタック」は本番の計算12問（大問1と同じ構成）を本番レベルで続けて解き、かかった時間を計ります。途中では○×を出さず、最後にまとめて結果と1問ごとの秒数が出ます。目安は12問15分（1問60秒）。全問正解の最速タイムを記録として残します。</p>
       <p>「けんていの あさ」は、検定当日の朝に車の中などで使う10問です。「えらぶ」形式・メモなしで、0の数（kgとg、kmとm、1000を何こ）、45分から次の時までの時間、円の中の三角形、数字カード、グラフの2本の線、がい数（百の位まで）、変わり方の逆、クイズの推理、正午をまたぐ時刻を1問ずつ出し、最後は九九のわり算で終わります。数はふだんの大きさで、始める前と終わったあとに「きょうの やくそく」を表示します。</p>
+      <p>「7きゅうに ちょうせん」は、7級（小学5年程度）の問題を5問出します。小数×小数・小数÷小数とその文章題、三角形・平行四辺形・台形の面積、直方体・立方体の体積、三角形・四角形の角、平均、倍数・約数（最小公倍数・最大公約数）です。まだ習っていない内容なので、まちがえたあとの「たしかめかた」で公式や解き方を一緒に確かめてください。</p>
+      <label class="opt-row"><input type="checkbox" id="optMix7" checked> 分野ごとの練習と「ぜんぶ まぜる」（5問）に、7級の問題を1問まぜる。2〜5問目のどれかに「7きゅうの もんだい」の しるしを付けて出します。とけい・グラフ・きまりの分野と、「本番と おなじ 30もん」「タイムアタック」「けんていの あさ」には まぜません。</label>
       <p>「まちづくり」：正解した問題1問ごとに、建物の材料カードが1枚もらえます。カードはその回の終わりに宝箱から出ます（途中で「やめる」を押しても、正解した分はもらえています）。1回ぶんをぜんぶ正解（やりなおしを除く）するともう1枚、「本番と おなじ 30もん」で21問以上正解するとダイヤが1枚つきます。材料は13種類（ノーマル8・レア4〈金色〉・スーパーレア1〈にじ色のダイヤ〉）で、出る割合はほかのアプリと同じくノーマル約80%・レア約17%・スーパーレア約3%、10枚めごとにかならずレア以上が出ます。まだ持っていない材料と、あと少しで建物が建つ材料が出やすくなっています（はじめは5〜10枚ほどで最初の家が建ちます）。同じ材料が3枚で家、6枚で塔、8枚で風車、10枚で城が建てられます。さらに、いろいろな材料を組み合わせると、学校（レンガ7・木7・ガラス6）やロケット（銀8・鉄8・ガラス9）など20種類の建物が建てられます（材料は建てても減りません。光っているところをタップすると建ち、建てた建物をタップすると大きく見られます）。全部で72の建物があります。材料と建物はこの端末に保存され、「きろくを すべて けす」では消えません。</p>
       <p id="verNote" hidden></p>
 </details>
@@ -720,7 +730,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
 <script>
 (function(){
 'use strict';
-const APP_VER = '20261220-a76059';
+const APP_VER = '20261221-f9516d';
 /* Claudeの外（GitHub Pages など）で ひらいたとき：記録は この端末の中に保存する */
 const STANDALONE = !window.claude && window.top === window;
 const LV_KEY='sansu8.level';
@@ -2228,6 +2238,347 @@ function gYard(){
 }
 
 
+/* ================= 7きゅうに ちょうせん（小学5年の 問題） =================
+   ふだんの 練習（5もん）に 1もん まぜる（おうちの方へ の 設定 sansu8.mix7）。まぜる 問題を 集めたのが「7きゅうに ちょうせん」（CATS.kyu7）。
+   どの 問題も cat は 'kyu7'（きろくでは まとめて 出る）、k7:true（まぜたときに「7きゅう」の しるしを 出す）。
+   g.homes：まぜる 先の 8級の 分野（「ぜんぶ まぜる」には どれも 入る） */
+const k1=n=>Math.round(n*10)/10;
+const k7=o=>Object.assign(o,{cat:'kyu7',k7:true});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const lcm=(a,b)=>a/gcd(a,b)*b;
+function divs(n){const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r;}
+const k7w=s=>String(s).length*9+4;   // 文字の はば（15px の 太字）の めやす
+
+/* --- 図 --- */
+/* 三角形・平行四辺形・台形。o.pts は cm（左下が 原点、上が ＋）。
+   o.base：[x1,x2,文字]、o.top：[x1,x2,文字]（台形の 上底）、o.hx：高さの 線の x（上の はし H から 0 まで）、o.hl：高さの 文字、
+   o.sides：ななめの 辺の 文字 [[i,j,文字]]、o.ext：底辺の のばした 線 [x1,x2] */
+function polySpan(pts,y){
+  const xs=[];
+  for(let i=0;i<pts.length;i++){
+    const p=pts[i],q=pts[(i+1)%pts.length];
+    if((p[1]-y)*(q[1]-y)<=0&&p[1]!==q[1])xs.push(p[0]+(q[0]-p[0])*(y-p[1])/(q[1]-p[1]));
+  }
+  return xs.length?[Math.min(...xs),Math.max(...xs)]:null;
+}
+/* 文字の 四角（15px の 太字）と、線・ほかの 文字との かさなり */
+function k7Box(x,y,t,a){const w=k7w(t),x1=a==='start'?x:a==='end'?x-w:x-w/2;return {x1,x2:x1+w,y1:y-13,y2:y+3};}
+function k7SegHit(p,q,b){
+  const inb=(x,y)=>x>=b.x1&&x<=b.x2&&y>=b.y1&&y<=b.y2;
+  if(inb(p[0],p[1])||inb(q[0],q[1]))return true;
+  const cr=(a,c,e)=>(c[0]-a[0])*(e[1]-a[1])-(c[1]-a[1])*(e[0]-a[0]);
+  const E=[[[b.x1,b.y1],[b.x2,b.y1]],[[b.x2,b.y1],[b.x2,b.y2]],[[b.x2,b.y2],[b.x1,b.y2]],[[b.x1,b.y2],[b.x1,b.y1]]];
+  return E.some(([r,t])=>((cr(p,q,r)>0)!==(cr(p,q,t)>0))&&((cr(r,t,p)>0)!==(cr(r,t,q)>0)));
+}
+const k7BoxHit=(b,c)=>b.x1<c.x2&&c.x1<b.x2&&b.y1<c.y2&&c.y1<b.y2;
+function svgK7Fig(o){
+  const P=o.pts,xs=P.map(p=>p[0]).concat([o.hx],o.ext||[]),mnx=Math.min(...xs),mxx=Math.max(...xs),H=Math.max(...P.map(p=>p[1]));
+  const u=Math.min(26,260/(mxx-mnx),170/H),x0=70,y0=28,yb=y0+H*u;
+  const X=v=>k1(x0+(v-mnx)*u),Y=v=>k1(yb-v*u);
+  const d='M'+P.map(p=>`${X(p[0])} ${Y(p[1])}`).join('L')+'Z';
+  let s=`<path class="sv-shape" d="${d}"/>`;
+  if(o.ext)s+=`<line class="sv-ghost" x1="${X(o.ext[0])}" y1="${Y(0)}" x2="${X(o.ext[1])}" y2="${Y(0)}"/>`;
+  s+=`<line class="sv-ghost" x1="${X(o.hx)}" y1="${Y(H)}" x2="${X(o.hx)}" y2="${Y(0)}"/>`;
+  s+=`<path class="sv-edge" d="${d}"/>`;
+  /* 直角の しるし：底辺の 内がわ（のばした 線の ときは その 線の がわ）へ */
+  const bm=(o.base[0]+o.base[1])/2,sg=o.ext?(o.hx>bm?-1:1):(o.hx>=bm?-1:1);
+  s+=`<path class="sv-dim" fill="none" d="M${k1(X(o.hx)+sg*9)} ${Y(0)}V${k1(Y(0)-9)}H${X(o.hx)}"/>`;
+  /* 文字：かさならない ところに */
+  const Q=P.map(p=>[X(p[0]),Y(p[1])]),segs=Q.map((q,i)=>[q,Q[(i+1)%Q.length]]),labs=[];
+  segs.push([[X(o.hx)+sg*9,Y(0)],[X(o.hx)+sg*9,Y(0)-9]],[[X(o.hx),Y(0)-9],[X(o.hx)+sg*9,Y(0)-9]]);   // 直角の しるし
+  const free=(x,y,t,a,skipLine)=>{const b=k7Box(x,y,t,a);return !segs.some(([p,q])=>k7SegHit(p,q,b))&&!labs.some(c=>k7BoxHit(b,c))&&(skipLine||!k7SegHit([X(o.hx),Y(H)],[X(o.hx),Y(0)],b));};
+  const put=(x,y,t,a)=>{labs.push(k7Box(x,y,t,a));s+=T_(k1(x),k1(y),t,a);};
+  put(X((o.base[0]+o.base[1])/2),Y(0)+24,o.base[2],'middle');
+  if(o.top)put(X((o.top[0]+o.top[1])/2),Y(H)-10,o.top[2],'middle');
+  const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cy=P.reduce((a,p)=>a+p[1],0)/P.length;
+  (o.sides||[]).forEach(([i,j,t])=>{   // ななめの 辺：まん中の 外がわ
+    const a=P[i],b=P[j],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    let nx=b[1]-a[1],ny=-(b[0]-a[0]);const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;
+    if(nx*(mx-cx)+ny*(my-cy)<0){nx=-nx;ny=-ny;}
+    put(X(mx)+nx*9,Y(my)-ny*9+5+(-ny)*4,t,nx>0.3?'start':nx<-0.3?'end':'middle');
+  });
+  /* 高さ：点線の となり（右か 左）。図形の はしの 線なら 外がわ */
+  const cand=[];
+  for(const f of [0.5,0.4,0.6,0.3,0.7,0.22,0.15]){
+    const yc=Y(H*f)+5,sp=polySpan(P,H*f);if(!sp)continue;
+    if(o.hx<=sp[0]+1e-6)cand.push([X(o.hx)-8,yc,'end']);
+    else if(o.hx>=sp[1]-1e-6)cand.push([X(o.hx)+8,yc,'start']);
+    else cand.push([X(o.hx)+7,yc,'start'],[X(o.hx)-7,yc,'end']);
+  }
+  const ok=cand.find(c=>free(c[0],c[1],o.hl,c[2],true));
+  if(ok)put(ok[0],ok[1],o.hl,ok[2]);
+  else{const rx=X(mxx)+12;put(rx,Y(H*0.5)+5,o.hl,'start');s+=`<line class="sv-dim" x1="${k1(X(o.hx)+3)}" y1="${k1(Y(H*0.5))}" x2="${k1(rx-3)}" y2="${k1(Y(H*0.5))}"/>`;}
+  const vw=Math.ceil(x0+(mxx-mnx)*u+70),vh=Math.ceil(yb+36);
+  return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="${o.name}">${s}</svg>`;
+}
+/* 直方体（たて a・横 b・高さ c） */
+function svgK7Box(a,b,c){
+  const u=Math.min(17,210/(b+a*0.62),140/(c+a*0.46)),dx=a*u*0.62,dy=a*u*0.46;
+  const x0=64,y0=16+dy,W=b*u,H=c*u;
+  const F=[[x0,y0],[x0+W,y0],[x0+W,y0+H],[x0,y0+H]],K=F.map(p=>[p[0]+dx,p[1]-dy]);
+  const Q=p=>`${k1(p[0])} ${k1(p[1])}`;
+  let s=`<path class="sv-shape" d="M${Q(F[0])}L${Q(K[0])}L${Q(K[1])}L${Q(K[2])}L${Q(F[2])}L${Q(F[3])}Z"/>`;
+  s+=`<path class="sv-ghost" d="M${Q(F[3])}L${Q(K[3])}L${Q(K[2])}M${Q(K[3])}L${Q(K[0])}"/>`;
+  s+=`<path class="sv-edge" stroke-linejoin="round" d="M${Q(F[0])}L${Q(F[1])}L${Q(F[2])}L${Q(F[3])}ZM${Q(F[0])}L${Q(K[0])}L${Q(K[1])}L${Q(F[1])}M${Q(K[1])}L${Q(K[2])}L${Q(F[2])}"/>`;
+  s+=T_(k1(x0+W/2),k1(y0+H+24),`${b}cm`)+T_(k1(x0-9),k1(y0+H/2+5),`${c}cm`,'end')+T_(k1(x0+W+dx/2+10),k1(y0+H-dy/2+14),`${a}cm`,'start');
+  const vw=Math.ceil(x0+W+dx+64),vh=Math.ceil(y0+H+34);
+  return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="直方体">${s}</svg>`;
+}
+/* 角の 図：内角 angs（度）から 三角形・四角形を つくり、lab の 文字を それぞれの 角に つける */
+function polyFromAngles(angs){
+  const R=Math.PI/180;
+  if(angs.length===3){
+    const [A,B,C]=angs,L=10,s=L*Math.sin(B*R)/Math.sin(C*R);
+    return [[0,0],[L,0],[s*Math.cos(A*R),s*Math.sin(A*R)]];
+  }
+  for(let t=0;t<60;t++){
+    const L0=10,L1=L0*(0.55+Math.random()*0.6),P=[[0,0],[L0,0]],dirs=[0];
+    let th=0;for(let i=1;i<4;i++){th+=180-angs[i];dirs.push(th);}
+    P.push([P[1][0]+L1*Math.cos(dirs[1]*R),P[1][1]+L1*Math.sin(dirs[1]*R)]);
+    const e2=[Math.cos(dirs[2]*R),Math.sin(dirs[2]*R)],e3=[Math.cos(dirs[3]*R),Math.sin(dirs[3]*R)],r=[-P[2][0],-P[2][1]];
+    const det=e2[0]*e3[1]-e2[1]*e3[0];if(Math.abs(det)<1e-6)continue;
+    const L2=(r[0]*e3[1]-r[1]*e3[0])/det,L3=(e2[0]*r[1]-e2[1]*r[0])/det;
+    if(L2<L0*0.45||L3<L0*0.45)continue;
+    P.push([P[2][0]+L2*e2[0],P[2][1]+L2*e2[1]]);
+    return P;
+  }
+  return null;
+}
+function svgK7Angles(angs,lab){
+  for(let t=0;t<(angs.length===3?1:25);t++){
+    const P=polyFromAngles(angs);if(!P)return null;
+    const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+    const k=Math.min(240/(mxx-mnx),160/(mxy-mny)),pad=34;
+    const Q=P.map(p=>[pad+(p[0]-mnx)*k,pad+(mxy-p[1])*k]),n=Q.length,D=q=>`${k1(q[0])} ${k1(q[1])}`;
+    let s=`<path class="sv-shape" d="M${Q.map(D).join('L')}Z"/><path class="sv-edge" stroke-linejoin="round" d="M${Q.map(D).join('L')}Z"/>`;
+    const labs=[];let bad=false;
+    for(let i=0;i<n;i++){
+      const v=Q[i],a=Q[(i+n-1)%n],b=Q[(i+1)%n],ua=[a[0]-v[0],a[1]-v[1]],ub=[b[0]-v[0],b[1]-v[1]];
+      const la=Math.hypot(ua[0],ua[1]),lb=Math.hypot(ub[0],ub[1]);ua[0]/=la;ua[1]/=la;ub[0]/=lb;ub[1]/=lb;
+      const r=16,p1=[v[0]+ua[0]*r,v[1]+ua[1]*r],p2=[v[0]+ub[0]*r,v[1]+ub[1]*r],sw=(ua[0]*ub[1]-ua[1]*ub[0])>0?1:0;
+      s+=`<path class="sv-dim" fill="none" d="M${D(p1)}A${r} ${r} 0 0 ${sw} ${D(p2)}"/>`;
+      let bx=ua[0]+ub[0],by=ua[1]+ub[1];const bl=Math.hypot(bx,by)||1;bx/=bl;by/=bl;
+      /* 文字は 角の 内がわ。2つの 辺の あいだに 入り、弧（半径16）にも かからない きょり */
+      const half=Math.sin(angs[i]*Math.PI/360),rl=lab[i]==='㋐'?10:17,hw=k7w(lab[i])/2;
+      const dist=Math.max(30,rl/half+5,22+hw*Math.abs(bx)+8*Math.abs(by));
+      const tx=v[0]+bx*dist,ty=v[1]+by*dist+5,bo=k7Box(tx,ty,lab[i],'middle');
+      const nearV=Q.some(q=>Math.max(bo.x1-q[0],0,q[0]-bo.x2)**2+Math.max(bo.y1-q[1],0,q[1]-bo.y2)**2<18*18);
+      if(nearV||labs.some(c=>k7BoxHit(bo,c))||Q.some((q,j)=>k7SegHit(q,Q[(j+1)%n],bo)))bad=true;
+      labs.push(bo);
+      s+=T_(k1(tx),k1(ty),lab[i]);
+    }
+    if(bad)continue;
+    const vw=Math.ceil(2*pad+(mxx-mnx)*k),vh=Math.ceil(2*pad+(mxy-mny)*k);
+    return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="${n===3?'三角形':'四角形'}の角">${s}</svg>`;
+  }
+  return null;
+}
+
+/* --- 問題 --- */
+/* 小数 × 小数 */
+function g7DecMul(){
+  const kind=HARD()?pick(['11','11','01','21']):pick(['11','01']);
+  let A,B;
+  if(kind==='01'){A=ri(2,9);B=ri(2,9);}
+  else if(kind==='21'){do{A=ri(101,299);}while(A%10===0);B=ri(2,9);}
+  else{do{A=ri(11,99);B=ri(11,49);}while(A%10===0||B%10===0);}
+  const P=A*B,a=dec(A*10),b=dec(B*10);   // a ＝ A/10、b ＝ B/10、こたえ ＝ P/100
+  const ch=mk(P,[P*10,P%10===0?P/10:null,(A+B)*10,P+10,P-10],v=>dec(v));if(!ch)return null;
+  return k7({gid:'k7decmul',p:{A,B},ans:P,calc:true,lead:CALC,prompt:`${a} × ${b}`,hissan:{type:'dmul',a,b},choices:ch,answer:dec(P),summary:`${a} × ${b}`,
+    hint:rb('小数点《しょうすうてん》が ないものとして かけ算《ざん》を して、答《こた》えの 小数点《しょうすうてん》は、かける数《かず》と かけられる数《かず》の 小数点《しょうすうてん》から 下《した》の けたの 数《かず》を たした 数《かず》だけ、右《みぎ》から 数《かぞ》えて うつ。')+
+      EQ(`${A} × ${B} ＝ ${P}<br>${a} と ${b} は 小数点から下が 1けたずつ<br>→ 右から 2けたの ところに 小数点 → ${dec(P)}`)});
+}
+/* 小数 ÷ 小数（わりきれる） */
+function g7DecDiv(){
+  const kind=HARD()?pick(['int','int','dec']):'int';
+  let D,Q;
+  do{D=ri(2,HARD()?29:15);}while(D%10===0);
+  if(kind==='int')Q=ri(2,HARD()?15:9)*10;else do{Q=ri(12,49);}while(Q%10===0);
+  const X=D*Q,ans=Q*10,dd=dec(D*10),xx=dec(X);   // わられる数 X/100、わる数 D/10、こたえ Q/10
+  const ch=mk(ans,[Q*100,Q%10===0?Q:null,kind==='int'?ans+100:ans+10,kind==='int'?ans-100:ans-10],v=>dec(v));if(!ch)return null;
+  return k7({gid:'k7decdiv',p:{X,D},ans,calc:true,lead:CALC,prompt:`${xx} ÷ ${dd}`,choices:ch,answer:dec(ans),summary:`${xx} ÷ ${dd}`,
+    hint:rb('わる数《かず》が 整数《せいすう》に なるように、わる数《かず》と わられる数《かず》の 小数点《しょうすうてん》を 同《おな》じ 数《かず》だけ 右《みぎ》に うつしてから 計算《けいさん》する。')+
+      EQ(`${xx} ÷ ${dd}<br>→ ${dec(X*10)} ÷ ${D} ＝ ${dec(ans)}`)+rb('答《こた》え × わる数《かず》 ＝ わられる数《かず》で たしかめよう。')});
+}
+/* 小数の 文章題 */
+function g7DecWord(){
+  const mode=pick(['mul','div','price']);
+  if(mode==='price'){
+    const yen=pick([60,80,90,120,140,160,180,240]),L=pick([5,15,25,35,45,12,16,24,32]);
+    if((yen*L)%10)return null;
+    const S=yen*L/10,len=dec(L*10);   // 長さ L/10 m
+    const ch=mk(S,[yen*L,(yen*10)%L===0?yen*10/L:null,S+yen,S-yen,(yen*L)%100===0?yen*L/100:null],v=>`${v}円`);if(!ch)return null;
+    return k7({gid:'k7decword',p:{mode,yen,L},ans:S,calc:false,lead:rb(`1mの ねだんが ${yen}円《えん》の リボンが あります。`),
+      prompt:rb(`この リボンを ${len}m 買《か》うと、代金《だいきん》は 何円《なんえん》ですか。`),choices:ch,answer:`${S}円`,summary:`1m${yen}円のリボン${len}mの代金`,
+      hint:rb('代金《だいきん》 ＝ 1mの ねだん × 長《なが》さ。長《なが》さが 小数《しょうすう》でも かけ算《ざん》で 求《もと》める。')+EQ(`${yen} × ${len} ＝ ${S}`)});
+  }
+  let A,B;do{A=ri(11,49);B=ri(12,48);}while(A%10===0||B%10===0);
+  const a=dec(A*10),b=dec(B*10),P=A*B;   // 1mの 重さ a kg、長さ b m、ぜんぶの 重さ P/100 kg
+  if(mode==='mul'){
+    const ch=mk(P,[P*10,(A+B)*10,P+10,P-10,P%10===0?P/10:null],v=>`${dec(v)}kg`);if(!ch)return null;
+    return k7({gid:'k7decword',p:{mode,A,B},ans:P,calc:false,lead:rb(`1mの 重《おも》さが ${a}kgの 鉄《てつ》の ぼうが あります。`),
+      prompt:rb(`この ぼう ${b}mの 重《おも》さは 何《なん》kgですか。`),choices:ch,answer:`${dec(P)}kg`,summary:`1m${a}kgのぼう${b}mの重さ`,
+      hint:rb('全体《ぜんたい》の 重《おも》さ ＝ 1mの 重《おも》さ × 長《なが》さ')+EQ(`${a} × ${b} ＝ ${dec(P)}`)});
+  }
+  const ch=mk(A*10,[A*100,A,(A+1)*10,(A-1)*10],v=>`${dec(v)}kg`);if(!ch)return null;
+  return k7({gid:'k7decword',p:{mode,A,B},ans:A*10,calc:false,lead:rb(`長《なが》さが ${b}mで、重《おも》さが ${dec(P)}kgの 鉄《てつ》の ぼうが あります。`),
+    prompt:rb('この ぼう 1mの 重《おも》さは 何《なん》kgですか。'),choices:ch,answer:`${a}kg`,summary:`${b}mで${dec(P)}kgのぼう1mの重さ`,
+    hint:rb('1mの 重《おも》さ ＝ 全体《ぜんたい》の 重《おも》さ ÷ 長《なが》さ')+EQ(`${dec(P)} ÷ ${b} ＝ ${a}`)});
+}
+/* 三角形・平行四辺形・台形の 面積 */
+const K7TRI_R=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[12,9,15],[8,15,17],[15,8,17],[12,16,20],[16,12,20]];   // [底辺, 高さ, ななめの 辺]
+const K7TRI_2=[[3,3,4],[4,4,3],[5,5,12],[5,9,12],[9,5,12],[6,6,8],[8,8,6],[6,15,8],[15,6,8],[9,16,12],[16,9,12]];   // [左, 右, 高さ]（底辺 ＝ 左＋右）
+const K7PY=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[9,12,15]];   // [よこ, たて, ななめ]
+function g7Area(){
+  const kind=pick(['tri','tri','para','trap']),hard=HARD();
+  const ask=(nm)=>rb(`${hard?'下《した》の':'この'} ${nm}の 面積《めんせき》は 何《なん》cm²ですか。`);
+  if(kind==='tri'){
+    const v=hard?pick(['plain','right','two','obtuse']):'plain';
+    let b,h,t,sides=[],ext=null,cands;
+    if(v==='right'){let s;[b,h,s]=pick(K7TRI_R);t=pick([0,b]);sides=[[t===0?1:0,2,`${s}cm`]];cands=[b*h,(b*s)%2?null:b*s/2,(h*s)%2?null:h*s/2,b+h+s];}
+    else if(v==='two'){const [l,r,hh]=pick(K7TRI_2);b=l+r;h=hh;t=l;const sl=Math.hypot(l,h),sr=Math.hypot(r,h);sides=[[2,0,`${sl}cm`],[1,2,`${sr}cm`]];cands=[b*h,(b*sl)%2?null:b*sl/2,(b*sr)%2?null:b*sr/2,(sl*sr)%2?null:sl*sr/2];}
+    else if(v==='obtuse'){do{b=ri(4,10);h=ri(3,8);}while((b*h)%2);const dd=ri(2,4);t=pick([b+dd,-dd]);ext=t>b?[b,t]:[t,0];cands=[b*h,((b+dd)*h)%2?null:(b+dd)*h/2,b*h/2+h,b*h/2-h];}
+    else{do{b=ri(5,16);h=ri(4,12);}while((b*h)%2||b===h||h>b+1);t=pick([0,Math.round(b*0.3),Math.round(b*0.5),Math.round(b*0.7),b]);cands=[b*h,b+h,2*(b+h),b*h/2+b];}
+    const S=b*h/2,pts=[[0,0],[b,0],[t,h]];
+    const ch=mk(S,cands.concat([S+b,S+h]),v=>`${v}cm²`);if(!ch)return null;
+    return k7({gid:'k7area',p:{kind,v,b,h,t},ans:S,calc:false,
+      lead:hard?'':rb(`下《した》の 三角形《さんかくけい》は、底辺《ていへん》が ${b}cm、高《たか》さが ${h}cmです。`),
+      prompt:ask('三角形《さんかくけい》'),figure:svgK7Fig({name:'三角形',pts,base:[0,b,`${b}cm`],hx:t,hl:`${h}cm`,sides,ext}),choices:ch,answer:`${S}cm²`,summary:`底辺${b}cm 高さ${h}cmの三角形の面積`,
+      hint:rb('三角形《さんかくけい》の 面積《めんせき》 ＝ 底辺《ていへん》 × 高《たか》さ ÷ 2。高《たか》さは、底辺《ていへん》と 直角《ちょっかく》に まじわる 点線《てんせん》の 長《なが》さ。')+EQ(`${b} × ${h} ÷ 2 ＝ ${S}`)+
+        (v==='obtuse'?rb('高《たか》さが 三角形《さんかくけい》の 外《そと》に あっても、同《おな》じ 式《しき》で 求《もと》められる。'):sides.length?rb('ななめの 辺《へん》の 長《なが》さは つかわない。'):'')});
+  }
+  if(kind==='para'){
+    let b,h,off,s=0;
+    if(hard){[off,h,s]=pick(K7PY);b=ri(Math.max(6,off+2),14);}
+    else{b=ri(5,14);h=ri(3,10);off=ri(2,Math.min(5,b-2));}
+    const S=b*h,pts=[[0,0],[b,0],[b+off,h],[off,h]];
+    const ch=mk(S,[s?b*s:null,S%2?null:S/2,s?2*(b+s):b+h,S+b,S-b],v=>`${v}cm²`);if(!ch)return null;
+    return k7({gid:'k7area',p:{kind,b,h,off,s},ans:S,calc:false,
+      lead:hard?'':rb(`下《した》の 平行四辺形《へいこうしへんけい》は、底辺《ていへん》が ${b}cm、高《たか》さが ${h}cmです。`),
+      prompt:ask('平行四辺形《へいこうしへんけい》'),figure:svgK7Fig({name:'平行四辺形',pts,base:[0,b,`${b}cm`],hx:off,hl:`${h}cm`,sides:s?[[1,2,`${s}cm`]]:[]}),choices:ch,answer:`${S}cm²`,summary:`底辺${b}cm 高さ${h}cmの平行四辺形の面積`,
+      hint:rb('平行四辺形《へいこうしへんけい》の 面積《めんせき》 ＝ 底辺《ていへん》 × 高《たか》さ')+EQ(`${b} × ${h} ＝ ${S}`)+(s?rb(`ななめの 辺《へん》（${s}cm）は つかわない。`):'')});
+  }
+  let a,c,h,off,s=0;
+  if(hard&&Math.random()<0.5){let run;[run,h,s]=pick(K7PY);a=ri(3,10);c=a+run;off=0;if(((a+c)*h)%2)return null;}
+  else{do{a=ri(3,10);c=ri(a+2,a+10);h=ri(3,10);}while(((a+c)*h)%2);off=ri(0,c-a);}
+  const S=(a+c)*h/2,pts=[[0,0],[c,0],[off+a,h],[off,h]];
+  const ch=mk(S,[(a+c)*h,s&&((a+c)*s)%2===0?(a+c)*s/2:null,a*h,c*h,a+c+h,S+h],v=>`${v}cm²`);if(!ch)return null;
+  return k7({gid:'k7area',p:{kind,a,c,h,off,s},ans:S,calc:false,
+    lead:hard?'':rb(`下《した》の 台形《だいけい》は、上底《じょうてい》が ${a}cm、下底《かてい》が ${c}cm、高《たか》さが ${h}cmです。`),
+    prompt:ask('台形《だいけい》'),figure:svgK7Fig({name:'台形',pts,base:[0,c,`${c}cm`],top:[off,off+a,`${a}cm`],hx:off,hl:`${h}cm`,sides:s?[[1,2,`${s}cm`]]:[]}),choices:ch,answer:`${S}cm²`,summary:`上底${a}cm 下底${c}cm 高さ${h}cmの台形の面積`,
+    hint:rb('台形《だいけい》の 面積《めんせき》 ＝ （上底《じょうてい》 ＋ 下底《かてい》） × 高《たか》さ ÷ 2')+EQ(`(${a} ＋ ${c}) × ${h} ÷ 2 ＝ ${S}`)+(s?rb(`ななめの 辺《へん》（${s}cm）は つかわない。`):'')});
+}
+/* 直方体・立方体の 体積 */
+function g7Volume(){
+  const mode=HARD()?pick(['box','box','cube','tank']):pick(['box','box','cube']);
+  if(mode==='cube'){
+    const a=ri(2,10),V=a*a*a;
+    const ch=mk(V,[a*a,a*3,a*12,a*a*6,V+a*a],v=>`${v}cm³`);if(!ch)return null;
+    return k7({gid:'k7vol',p:{mode,a},ans:V,calc:false,lead:'',figure:svgK7Box(a,a,a),
+      prompt:rb(`1辺《ぺん》が ${a}cmの 立方体《りっぽうたい》の 体積《たいせき》は 何《なん》cm³ですか。`),choices:ch,answer:`${V}cm³`,summary:`1辺${a}cmの立方体の体積`,
+      hint:rb('立方体《りっぽうたい》の 体積《たいせき》 ＝ 1辺《ぺん》 × 1辺《ぺん》 × 1辺《ぺん》')+EQ(`${a} × ${a} × ${a} ＝ ${V}`)});
+  }
+  if(mode==='tank'){
+    const a=pick([20,25,30,40]),b=pick([20,30,40,50]),c=pick([10,20,25,30]),V=a*b*c;
+    if(V%1000)return null;const L=V/1000;
+    const ch=mk(L,[V/100,L*10,L+10,L-5,V%10000===0?V/10000:null],v=>`${v}L`);if(!ch)return null;
+    return k7({gid:'k7vol',p:{mode,a,b,c},ans:L,calc:false,lead:rb(`内《うち》のりが、たて ${a}cm、横《よこ》 ${b}cm、深《ふか》さ ${c}cmの 水《みず》そうが あります。`),
+      prompt:rb('この 水《みず》そうに 入《はい》る 水《みず》は 何《なん》Lですか。'),choices:ch,answer:`${L}L`,summary:`内のり${a}×${b}×${c}cmの水そうに入る水`,
+      hint:rb('まず 体積《たいせき》を cm³で 求《もと》めて、1L ＝ 1000cm³で なおす。')+EQ(`${a} × ${b} × ${c} ＝ ${V}（cm³）<br>${V} ÷ 1000 ＝ ${L}（L）`)});
+  }
+  let a,b,c;do{a=ri(2,10);b=ri(3,12);c=ri(2,10);}while(a===b||b===c||a===c||a*b*c>800);
+  const V=a*b*c;
+  const ch=mk(V,[a+b+c,4*(a+b+c),a*b,b*c,a*c,V+a*b],v=>`${v}cm³`);if(!ch)return null;
+  return k7({gid:'k7vol',p:{mode,a,b,c},ans:V,calc:false,lead:HARD()?'':rb(`下《した》の 直方体《ちょくほうたい》は、たて ${a}cm、横《よこ》 ${b}cm、高《たか》さ ${c}cmです。`),figure:svgK7Box(a,b,c),
+    prompt:rb(`${HARD()?'下《した》の':'この'} 直方体《ちょくほうたい》の 体積《たいせき》は 何《なん》cm³ですか。`),choices:ch,answer:`${V}cm³`,summary:`たて${a}cm 横${b}cm 高さ${c}cmの直方体の体積`,
+    hint:rb('直方体《ちょくほうたい》の 体積《たいせき》 ＝ たて × 横《よこ》 × 高《たか》さ（3つの 長《なが》さを かける）')+EQ(`${a} × ${b} × ${c} ＝ ${V}`)});
+}
+/* 三角形・四角形の 角 */
+function g7AngleSum(){
+  const quad=Math.random()<0.45;
+  let angs;
+  if(quad){do{angs=[0,0,0].map(()=>ri(12,27)*5);angs.push(360-angs[0]-angs[1]-angs[2]);}while(angs[3]<60||angs[3]>135);}
+  else{do{angs=[ri(6,24)*5,ri(6,24)*5];angs.push(180-angs[0]-angs[1]);}while(angs[2]<30||angs[2]>120);}
+  const n=angs.length,u=ri(0,n-1),ans=angs[u],known=angs.filter((_,i)=>i!==u);
+  const fig=svgK7Angles(angs,angs.map((a,i)=>i===u?'㋐':`${a}°`));if(!fig)return null;
+  const tot=quad?360:180,ks=known.reduce((x,y)=>x+y,0);
+  const ch=mk(ans,quad?[180-ans,360-known[0]-known[1],ans+10,ans-10,ans+20]:[360-ks,180-known[0],180-known[1],ans+10,ans-10],v=>`${v}°`);if(!ch)return null;
+  const shape=quad?'四角形《しかくけい》':'三角形《さんかくけい》';
+  return k7({gid:'k7angle',p:{angs,u},ans,calc:false,lead:rb(`下《した》の ${shape}の ㋐の 角度《かくど》を、計算《けいさん》で 求《もと》めましょう。`),figure:fig,
+    prompt:rb('㋐の 角度《かくど》は 何度《なんど》ですか。'),choices:ch,answer:`${ans}°`,summary:`${nr(shape)}の角（${known.join('°・')}°）`,
+    hint:rb(`${shape}の ${n}つの 角《かく》を ぜんぶ たすと ${tot}°。`)+EQ(`${tot} − ${known.join(' − ')} ＝ ${ans}`)});
+}
+/* 平均 */
+const K7AVG=[
+  {lead:'5回《かい》の 算数《さんすう》の テストの 点数《てんすう》は、',unit:'点',lo:55,hi:100,m:[70,90],n:5,sp:12,ask:'5回《かい》の 平均点《へいきんてん》は 何点《なんてん》ですか。'},
+  {lead:'たまご 4この 重《おも》さを はかると、',unit:'g',lo:50,hi:70,m:[56,64],n:4,sp:6,ask:'たまご 1こ 分《ぶん》の 重《おも》さの 平均《へいきん》は 何gですか。'},
+  {lead:'月曜日《げつようび》から 金曜日《きんようび》までの 5日間《かかん》に 本《ほん》を 読《よ》んだ 時間《じかん》は、',unit:'分',lo:5,hi:60,m:[20,40],n:5,sp:15,ask:'1日《にち》に 読《よ》んだ 時間《じかん》の 平均《へいきん》は 何分《なんぷん》ですか。'},
+  {lead:'4人《にん》の ボール投《な》げの 記録《きろく》は、',unit:'m',lo:10,hi:40,m:[18,30],n:4,sp:8,ask:'4人《にん》の 記録《きろく》の 平均《へいきん》は 何mですか。'}
+];
+function g7Average(){
+  const mode=HARD()?pick(['mean','mean','back']):'mean';
+  if(mode==='back'){
+    const n=pick([3,4]),m1=ri(14,18)*5,m2=m1+pick([2,3,4]),x=m2*(n+1)-m1*n;
+    if(x>100||x<=m2)return null;
+    const ch=mk(x,[m2,m2+(m2-m1),x+5,x-5,x+10],v=>`${v}点`);if(!ch)return null;
+    return k7({gid:'k7avg',p:{mode,n,m1,m2},ans:x,calc:false,lead:rb(`算数《さんすう》の テストを ${n}回《かい》 受《う》けて、平均点《へいきんてん》は ${m1}点《てん》でした。`),
+      prompt:rb(`${n+1}回目《かいめ》に 何点《なんてん》を とれば、${n+1}回《かい》の 平均点《へいきんてん》が ${m2}点《てん》に なりますか。`),choices:ch,answer:`${x}点`,summary:`平均${m1}点（${n}回）→ ${n+1}回で平均${m2}点`,
+      hint:rb('合計《ごうけい》 ＝ 平均《へいきん》 × 回数《かいすう》。2つの 合計《ごうけい》の ちがいが、つぎの テストの 点数《てんすう》。')+EQ(`${m2} × ${n+1} ＝ ${m2*(n+1)}<br>${m1} × ${n} ＝ ${m1*n}<br>${m2*(n+1)} − ${m1*n} ＝ ${x}`)});
+  }
+  const ctx=pick(K7AVG),m=ri(ctx.m[0],ctx.m[1]),n=ctx.n;
+  let vals=null;
+  for(let t=0;t<80&&!vals;t++){
+    const v=[];for(let i=0;i<n-1;i++)v.push(m+ri(-ctx.sp,ctx.sp));v.push(m*n-v.reduce((x,y)=>x+y,0));
+    if(v.every(x=>x>=ctx.lo&&x<=ctx.hi&&Math.abs(x-m)<=ctx.sp)&&new Set(v).size>=n-1)vals=v;
+  }
+  if(!vals)return null;
+  const sum=m*n,u=ctx.unit;
+  const ch=mk(m,[sum,sum%(n-1)?null:sum/(n-1),m+1,m-1,m+2,m-2],v=>`${v}${u}`);if(!ch)return null;
+  return k7({gid:'k7avg',p:{mode,vals},ans:m,calc:false,lead:rb(ctx.lead)+vals.map(v=>`${v}${u}`).join('、')+'でした。',
+    prompt:rb(ctx.ask),choices:ch,answer:`${m}${u}`,summary:`${vals.join('・')}（${u}）の平均`,
+    hint:rb('平均《へいきん》 ＝ 合計《ごうけい》 ÷ 個数《こすう》')+EQ(`${vals.join(' ＋ ')} ＝ ${sum}<br>${sum} ÷ ${n} ＝ ${m}`)});
+}
+/* 倍数・約数 */
+const K7LCM=[[4,6],[6,8],[6,9],[8,12],[9,12],[10,15],[4,10],[6,10],[12,18],[3,5],[4,5],[6,15],[8,10],[12,16]];
+const K7GCD=[[12,18],[16,24],[18,27],[24,36],[15,25],[20,30],[28,42],[36,48],[12,30],[18,24],[16,40],[21,35]];
+function g7Multiple(){
+  const mode=pick(['lcm','gcd','count','bus','tile']);
+  const mul=(n,L)=>{const r=[];for(let i=n;i<=L;i+=n)r.push(i);return r.join('、');};
+  if(mode==='gcd'){
+    const [a,b]=pick(K7GCD),g=gcd(a,b);
+    const ch=mk(g,[lcm(a,b),g%2?null:g/2,g*2,a,b-a],v=>`${v}`);if(!ch)return null;
+    return k7({gid:'k7mult',p:{mode,a,b},ans:g,calc:false,lead:'',prompt:rb(`${a}と ${b}の 最大公約数《さいだいこうやくすう》を 求《もと》めましょう。`),choices:ch,answer:`${g}`,summary:`${a}と${b}の最大公約数`,
+      hint:rb(`${a}も ${b}も わりきれる 数《かず》（公約数《こうやくすう》）の うち、いちばん 大《おお》きい 数《かず》。`)+EQ(`${a}の約数：${divs(a).join('、')}<br>${b}の約数：${divs(b).join('、')}`)});
+  }
+  if(mode==='count'){
+    const n=pick([12,15,16,18,20,24,28,30,36,40]),ds=divs(n),ans=ds.length;
+    const ch=mk(ans,[ans-1,ans+1,ans-2,ans+2],v=>`${v}こ`);if(!ch)return null;
+    return k7({gid:'k7mult',p:{mode,n},ans,calc:false,lead:'',prompt:rb(`${n}の 約数《やくすう》は、ぜんぶで 何《なん》こ ありますか。`),choices:ch,answer:`${ans}こ`,summary:`${n}の約数の個数`,
+      hint:rb(`約数《やくすう》は、${n}を わりきれる 数《かず》。1と ${n}も 入《はい》る。かけて ${n}に なる 2つの 数《かず》の 組《く》を さがすと、もれが ない。`)+EQ(`${ds.join('、')}　→ ${ans}こ`)});
+  }
+  const [a,b]=pick(K7LCM),L=lcm(a,b),big=Math.max(a,b),sm=Math.min(a,b);
+  const prod=a*b===L?L*2:a*b;
+  if(mode==='lcm'){
+    const ch=mk(L,[prod,a+b,gcd(a,b)>1?gcd(a,b):null,L+sm,L+big],v=>`${v}`);if(!ch)return null;
+    return k7({gid:'k7mult',p:{mode,a,b},ans:L,calc:false,lead:'',prompt:rb(`${a}と ${b}の 最小公倍数《さいしょうこうばいすう》を 求《もと》めましょう。`),choices:ch,answer:`${L}`,summary:`${a}と${b}の最小公倍数`,
+      hint:rb(`大《おお》きい ほうの ${big}の 倍数《ばいすう》を 小《ちい》さい じゅんに 書《か》いて、${sm}で わりきれる 最初《さいしょ》の 数《かず》を さがす。`)+EQ(`${big}の倍数：${mul(big,L)}<br>${L} ÷ ${sm} ＝ ${L/sm}`)});
+  }
+  if(mode==='bus'){
+    const h=ri(7,9);
+    const ch=mk(L,[prod,a+b,L+sm,big],v=>`${v}分後`);if(!ch)return null;
+    return k7({gid:'k7mult',p:{mode,a,b},ans:L,calc:false,lead:rb(`駅前《えきまえ》から、Aの バスは ${a}分《${fun(a)}》ごとに、Bの バスは ${b}分《${fun(b)}》ごとに 出発《しゅっぱつ》します。午前《ごぜん》${h}時《じ》に、Aと Bが 同時《どうじ》に 出発《しゅっぱつ》しました。`),
+      prompt:rb('このあと、Aと Bが はじめて 同時《どうじ》に 出発《しゅっぱつ》するのは 何分後《なんぷんご》ですか。'),choices:ch,answer:`${L}分後`,summary:`${a}分ごとと${b}分ごとのバスが次に同時に出る`,
+      hint:rb(`${a}の 倍数《ばいすう》と ${b}の 倍数《ばいすう》に 共通《きょうつう》する、いちばん 小《ちい》さい 数《かず》（最小公倍数《さいしょうこうばいすう》）を さがす。`)+EQ(`${a}の倍数：${mul(a,L)}<br>${b}の倍数：${mul(b,L)}`)});
+  }
+  const ch=mk(L,[prod,a+b,2*(a+b),L+sm],v=>`${v}cm`);if(!ch)return null;
+  return k7({gid:'k7mult',p:{mode,a,b},ans:L,calc:false,lead:rb(`たて ${a}cm、横《よこ》 ${b}cmの 長方形《ちょうほうけい》の カードを、同《おな》じ 向《む》きに すき間《ま》なく ならべて、できるだけ 小《ちい》さい 正方形《せいほうけい》を つくります。`),
+    prompt:rb('できる 正方形《せいほうけい》の 1辺《ぺん》は 何《なん》cmですか。'),choices:ch,answer:`${L}cm`,summary:`${a}cm×${b}cmのカードでつくる正方形の1辺`,
+    hint:rb(`正方形《せいほうけい》の 1辺《ぺん》は、${a}の 倍数《ばいすう》でも ${b}の 倍数《ばいすう》でも ある 長《なが》さ。いちばん 小《ちい》さいのは 最小公倍数《さいしょうこうばいすう》。`)+EQ(`${a}の倍数：${mul(a,L)}<br>${b}の倍数：${mul(b,L)}`)});
+}
+g7DecMul.homes=['keisan','bunsu'];g7DecDiv.homes=['keisan','bunsu'];g7DecWord.homes=['bunsu','bunshou'];
+g7Area.homes=['menseki'];g7Volume.homes=['menseki','zukei'];g7AngleSum.homes=['zukei'];g7Average.homes=['bunshou'];g7Multiple.homes=['keisan','bunshou'];
+const K7GENS=[g7DecMul,g7DecDiv,g7DecWord,g7Area,g7Volume,g7AngleSum,g7Average,g7Multiple];
+
 const CATS={
   keisan:{label:'けいさん',gens:[gDiv1,gDiv2,gMul22,gMul31,gMixed,gAdd33,gSub44,gBigNum,gMul21,gDivKuku,gOku,gCards,gBoxEq,gRule3,gGaisu]},
   menseki:{label:'めんせき',gens:[gAreaGrid,gAreaSquare,gAreaRect,gAreaL,gPerim]},
@@ -2239,6 +2590,7 @@ const CATS={
   kimari:{label:'ひょうと きまり',gens:[g2Way,gChange,gRule,gQuiz,gWeights,gSigns,gGridSeq,gYard]},
 };
 CATS.all={label:'ぜんぶ まぜる',gens:[].concat(CATS.keisan.gens,CATS.menseki.gens,CATS.bunsu.gens,CATS.tokei.gens,CATS.graph.gens,CATS.bunshou.gens,CATS.zukei.gens,CATS.kimari.gens)};
+CATS.kyu7={label:'7きゅうに ちょうせん',gens:K7GENS};
 const EXAM=[
  {label:'計算',slots:[[gAdd33],[gSub44],[gMul21],[gMul22],[gDivKuku],[gDiv1],[gDiv2],[gMixed],[withF(gDecAddSub,'+')],[withF(gDecAddSub,'-')],[gFracAdd],[gFracSub]]},
  {label:'数と単位',slots:[[gBigNum,gOku],[gUnits,gSec],[gDecPlace,gDec3]]},
@@ -2320,12 +2672,24 @@ function buildMorning(){
   LV=keep;
   return qs;
 }
+/* 7きゅうを まぜる：分野ごとの 練習と「ぜんぶ まぜる」の 5もんの うち 1もん（1もんめ には しない）。おうちの方へ で 切りかえ（MIX7_KEY） */
+const MIX7_KEY='sansu8.mix7';
+let mix7On=true;
+try{if(window.localStorage&&localStorage.getItem(MIX7_KEY)==='0')mix7On=false;}catch(e){}
+function k7GensFor(cat){return cat==='all'?K7GENS:K7GENS.filter(g=>(g.homes||[]).includes(cat));}
+function mixK7(cat,qs){
+  if(!mix7On||cat==='kyu7'||qs.length<5)return qs;
+  const gs=k7GensFor(cat);if(!gs.length)return qs;
+  const q=makeOne(pick(gs));if(!q)return qs;
+  qs[ri(1,qs.length-1)]=q;
+  return qs;
+}
 function buildRound(cat,n){
   n=n||5;
-  if(cat==='all'){const qs=[];let bag=shuffle(EXAM_SLOTS),guard=0;while(qs.length<n&&guard<100){guard++;if(!bag.length)bag=shuffle(EXAM_SLOTS);const q=fromSlot(bag.pop());if(q)qs.push(q);}return qs;}
+  if(cat==='all'){const qs=[];let bag=shuffle(EXAM_SLOTS),guard=0;while(qs.length<n&&guard<100){guard++;if(!bag.length)bag=shuffle(EXAM_SLOTS);const q=fromSlot(bag.pop());if(q)qs.push(q);}return mixK7(cat,qs);}
   const pool=CATS[cat].gens,qs=[];let bag=[],guard=0;
   while(qs.length<n&&guard<400){guard++;if(!bag.length)bag=shuffle(pool);const q=makeOne(bag.pop());if(q)qs.push(q);}
-  return qs;
+  return mixK7(cat,qs);
 }
 
 /* ================= memo pad ================= */
@@ -2346,6 +2710,13 @@ function hissanOps(f){
     [[X,1],[Y,2]].forEach(([n,row])=>{put(n.i,P-n.i.length+1,row);if(n.f){put(n.f,P+1,row);D.push({col:P+1,row});}});
     T.push({t:f.type==='add'?'＋':'−',col:1,row:2});
     H.push({c1:1,c2:P+F+1,y:3});
+  }else if(f.type==='dmul'){
+    /* 小数×小数：右の はしを そろえて 書き、小数点は けたの あいだに 小さく */
+    const sp=v=>{const q=String(v).split('.');return {d:q[0]+(q[1]||''),f:(q[1]||'').length};};
+    const A=sp(f.a),Bv=sp(f.b),m=Math.max(A.d.length,Bv.d.length),R=m+2;
+    [[A,1],[Bv,2]].forEach(([n,row])=>{put(n.d,R-n.d.length+1,row);if(n.f)D.push({col:R-n.f+1,row});});
+    T.push({t:'×',col:R-m,row:2});
+    H.push({c1:1,c2:R+1,y:3});
   }else if(f.type==='div'){
     const Ds=String(f.divisor),N=String(f.dividend),c=Ds.length+1;
     put(Ds,1,2);B.push({col:c,row:2});put(N,c,2);H.push({c1:c,c2:c+N.length,y:2});
@@ -2443,6 +2814,7 @@ const GIDJA={div1:'わり算（÷1けた）',div2:'3けた÷2けた',mul22:'2け
  buy:'買い物の代金',money:'お金のやりとり',divword:'わり算の文章題',remword:'あまりのある文章題',volword:'かさの文章題',timeword:'時刻の文章題',pageword:'本のページの文章題',unitprice:'1こ分のねだん',distword:'道のり（分数）の文章題',
  table2:'二次元表',change:'変わり方',rule:'きまり（規則性）',
  mul21:'2けた×1けた',divkuku:'わり算（九九）',oku:'億・兆',cards:'数字カード',boxeq:'□を使った式',rule3:'計算のくふう',gaisu:'がい数',decmul:'小数×整数',decdiv:'小数÷整数',dec3:'小数第3位',kiroku:'記録の比較',route:'道のり（地図）',decword:'小数の文章題',circle:'円と球',triangle:'三角形',quad:'四角形',solid:'直方体・立方体',angle:'角度の計算',position:'位置の表し方',quiz:'推理（クイズ）',weights:'推理（重さ）',signs:'＋−を入れる',gridseq:'数の表',yard:'ヤード・フィート'};
+Object.assign(GIDJA,{k7decmul:'7級：小数×小数',k7decdiv:'7級：小数÷小数',k7decword:'7級：小数の文章題',k7area:'7級：三角形・平行四辺形・台形の面積',k7vol:'7級：直方体・立方体の体積',k7angle:'7級：三角形・四角形の角',k7avg:'7級：平均',k7mult:'7級：倍数・約数'});
 let DBX=null,DBstate='loading',pending=[],qStart=0;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -2739,6 +3111,7 @@ function renderDots(){
 function renderQ(){
   const q=S.qs[S.i];
   $('#qcat').textContent=S.mode==='exam'?(S.inLater?'とばした もんだい':'本番もぎ'):S.mode==='ta'?'タイムアタック':S.mode==='morning'?'けんていの あさ':(S.retry?'やりなおし':CATS[S.cat].label);
+  if(q.k7&&S.cat!=='kyu7'){const b=document.createElement('span');b.className='k7b';b.textContent='7きゅうの もんだい';$('#qcat').appendChild(b);}
   $('#qtimer').hidden=!(S.mode==='exam'||S.mode==='ta');if(S.mode!=='ta')$('#qtimer').classList.remove('ta');$('#skipBtn').hidden=S.mode!=='exam';
   renderDots();
   const lead=$('#qlead');lead.innerHTML=q.lead||'';lead.hidden=!q.lead;
@@ -2940,7 +3313,7 @@ function renderResult(){
     }
   }else{hmEl.hidden=true;hmEl.innerHTML='';}
   const missed=S.qs.filter((q,j)=>!(S.res[j]&&S.res[j].ok));
-  $('#missed').innerHTML=missed.length?`<h2>まちがえた もんだい</h2><ul>${missed.map(q=>`<li><span class="mq">${q.summary}</span><span class="ma"><em>こたえ</em>${q.answer}</span></li>`).join('')}</ul>`:'';
+  $('#missed').innerHTML=missed.length?`<h2>まちがえた もんだい</h2><ul>${missed.map(q=>`<li><span class="mq">${q.k7&&S.cat!=='kyu7'?'<span class="k7b">7きゅう</span>':''}${q.summary}</span><span class="ma"><em>こたえ</em>${q.answer}</span></li>`).join('')}</ul>`:'';
   $('#retry').hidden=!missed.length;
   townReward({perfect:!S.retry&&n===N&&N>0});
 }
@@ -3913,6 +4286,9 @@ $('#padToggle').addEventListener('click',()=>setPadOpen($('#qpad').classList.con
 const opt=$('#optFrame');
 opt.checked=frameOn;
 opt.addEventListener('change',()=>{frameOn=opt.checked;try{localStorage.setItem(PREF_KEY,frameOn?'1':'0');}catch(e){}});
+const optM=$('#optMix7');
+optM.checked=mix7On;
+optM.addEventListener('change',()=>{mix7On=optM.checked;try{localStorage.setItem(MIX7_KEY,mix7On?'1':'0');}catch(e){}});
 Pad.init();
 $('#tsubmit').addEventListener('click',submitTyped);
 document.querySelectorAll('input[name="level"]').forEach(r=>{
@@ -3965,7 +4341,7 @@ if(STANDALONE&&/^https?:$/.test(location.protocol)){
   window.addEventListener('pageshow',e=>{if(e.persisted){UPD.visibleAt=Date.now();updCheck();}});
 }
 
-window.__QZ={Town:{T:TW,MATS,MAT,KINDS,TCOST,COMBOS,CB,cReady,cBuild,cHas,cSVG,pickMat,give:tGive,build:tBuild,ready:tReady,next:tNext,has:tHas,count:tCount,top:tTop,built:tBuilt,save:tSave,svg:bSVG,icon:mIcon,home:townHome,open:openTown,get S(){return S;}},CATS,buildRound,makeOne,mk,dec,mixed,improper,hissanOps,plain,openRecords,specOf,checkTyped,typedText,setMode(m){answerMode=m;},setLevel(l){LV=l;},get pend(){return pending;},setDB(x){DBX=x;DBstate=x?'ok':'off';},localDB,UPD,updCheck,get APP_VER(){return APP_VER;}};
+window.__QZ={Town:{T:TW,MATS,MAT,KINDS,TCOST,COMBOS,CB,cReady,cBuild,cHas,cSVG,pickMat,give:tGive,build:tBuild,ready:tReady,next:tNext,has:tHas,count:tCount,top:tTop,built:tBuilt,save:tSave,svg:bSVG,icon:mIcon,home:townHome,open:openTown,get S(){return S;}},CATS,buildRound,makeOne,mk,dec,mixed,improper,hissanOps,plain,K7:{GENS:K7GENS,gensFor:k7GensFor,get mix(){return mix7On;},set mix(v){mix7On=!!v;}},buildExam,buildMorning,openRecords,specOf,checkTyped,typedText,setMode(m){answerMode=m;},setLevel(l){LV=l;},get pend(){return pending;},setDB(x){DBX=x;DBstate=x?'ok':'off';},localDB,UPD,updCheck,get APP_VER(){return APP_VER;}};
 })();
 </script>
 </body>
