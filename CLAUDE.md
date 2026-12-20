@@ -38,7 +38,7 @@
    curl -s "https://api.github.com/repos/ebihara-code/sansu8/actions/runs?per_page=1"
    ```
 
-   `pages build and deployment` が `completed` / `success` になれば公開済み。
+   `pages build and deployment` が `completed` / `success` になれば公開済み。そのとき `head_sha` がプッシュしたコミットと同じかも確かめる。プッシュの直後に前のコミットのまま公開されることがある（2026-12-20 に起きた）。前のコミットのままで新しい実行も出てこないときは、空のコミット（`git commit --allow-empty`）をプッシュして公開しなおす。
 
 ## iPadでの切りかわり
 
