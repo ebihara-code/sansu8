@@ -13,7 +13,7 @@ function load(store, reduce = true) {
     localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } },
     document: { createElement: () => ({}), querySelector: () => null }, window: {}
   };
-  return new Function(...Object.keys(env), code + '\nreturn {MATS,MAT,KINDS,KID,TCOST,TPAGE,TOWN_KEY,pickMat,tGive,tBuild,tReady,tNext,tHas,tCount,tTop,bSVG,mIcon,tDefs,TW};')(...Object.values(env));
+  return new Function(...Object.keys(env), code + '\nreturn {MATS,MAT,KINDS,KID,TCOST,TPAGE,TOWN_KEY,COMBOS,CB,pickMat,tGive,tBuild,tReady,tNext,tHas,tCount,tTop,cReady,cBuild,cHas,cLeft,bSVG,cSVG,mIcon,tDefs,TW};')(...Object.values(env));
 }
 const store = {};
 const Z = load(store);
@@ -26,28 +26,32 @@ ok(new Set(ids).size === ids.length, 'ざいりょうの id が かさならな�
 const k = r => Z.MATS.filter(m => m.r === r).length;
 ok(k('n') === 8 && k('r') === 4 && k('s') === 1, `ノーマル${k('n')}・レア${k('r')}・スーパーレア${k('s')}（おうちの方への 説明と あわせる）`);
 const kids = Z.KINDS.map(x => x.id);
-ok(new Set(kids).size === kids.length && kids.length === 8, 'たてものの id が かさならない：' + kids.join(' '));
-ok(Z.TCOST.join() === '3,6,8,10,13,16,20,25', 'まい数：' + Z.KINDS.map(x => x.nm + ' ' + x.cost).join('・') + '（おうちの方への 説明と あわせる）');
-ok(Z.TCOST.every((v, i) => !i || v > Z.TCOST[i - 1]), 'まい数は だんだん ふえる');
-ok(Z.KINDS.every(x => x.vb[1] + x.vb[3] === 140), '絵の わくの 下が そろっている（地面 y=136）');
-ok(Z.MATS.length * Z.KINDS.length === 104 && html.includes('全部で104の建物'), 'たてものは ぜんぶで 104（おうちの方への 説明にも 104）');
+ok(kids.join() === 'ie,to,fu,sh', 'おなじ ざいりょうの たてもの：' + Z.KINDS.map(x => x.nm + ' ' + x.cost).join('・'));
+ok(Z.TCOST.join() === '3,6,8,10', 'まい数は 3・6・8・10（さいだい 10まい）');
+const cids = Z.COMBOS.map(c => c.id);
+ok(cids.length === 20 && new Set(cids).size === 20 && !cids.some(id => kids.includes(id)), 'くみあわせの たてもの 20、id が かさならない：' + cids.join(' '));
+const badNeed = Z.COMBOS.filter(c => { const e = Object.entries(c.need); return e.length < 2 || e.some(([id, n]) => !Z.MAT[id] || !(n >= 1 && n <= 10)); });
+ok(!badNeed.length, 'くみあわせは 2しゅるい いじょうの ざいりょう、1つ 10まいまで' + (badNeed.length ? '：' + badNeed.map(c => c.id).join(' ') : ''));
+const used = new Set(Z.COMBOS.flatMap(c => Object.keys(c.need)));
+ok(ids.every(id => used.has(id)), 'どの ざいりょうも くみあわせに つかう');
+ok([...Z.KINDS, ...Z.COMBOS].every(x => x.vb[1] + x.vb[3] === 140), '絵の わくの 下が そろっている（地面 y=136）');
+const all = Z.MATS.length * Z.KINDS.length + Z.COMBOS.length;
+ok(all === 72 && html.includes('全部で' + all + 'の建物') && html.includes(Z.COMBOS.length + '種類の建物'), `たてものは ぜんぶで ${all}（おうちの方への 説明と あわせる）`);
 ok(Z.TOWN_KEY === 'sansu8.town', '記録の キーは sansu8.town');
 
 console.log('[絵]');
 const bad = [];
+const chk = (s, tag) => { if (/undefined|NaN|null|\[object/.test(s) || s.length < 400) bad.push(tag); };
 for (const m of Z.MATS) {
-  const ic = Z.mIcon(m.id);
-  if (!/<path|<rect|<circle|<ellipse/.test(ic)) bad.push(m.id + ':icon');
-  for (let t = 0; t < Z.KINDS.length; t++) for (const cls of ['', 'ghost']) {
-    const s = Z.bSVG(m.id, t, cls);
-    if (/undefined|NaN|null/.test(s) || s.length < 400) bad.push(m.id + ':' + Z.KINDS[t].id + cls);
-  }
+  if (!/<path|<rect|<circle|<ellipse/.test(Z.mIcon(m.id))) bad.push(m.id + ':icon');
+  for (let t = 0; t < Z.KINDS.length; t++) for (const cls of ['', 'ghost']) chk(Z.bSVG(m.id, t, cls), m.id + ':' + Z.KINDS[t].id + cls);
   if (!Z.tDefs().includes(`id="tx-${m.id}"`)) bad.push(m.id + ':pattern');
 }
-ok(!bad.length, `13しゅるい × ${Z.KINDS.length}つの たてもの と カードの 絵` + (bad.length ? '：' + bad.join(' ') : ''));
-const Zm = load({}, false), fu = Z.KID.fu, so = Z.KID.so;
-ok(/animateTransform/.test(Zm.bSVG('ki', fu)) && /animateTransform/.test(Zm.bSVG('ki', so)), 'ふうしゃの はねが まわる・そらの おしろが うかぶ');
-ok(!/animateTransform/.test(Zm.bSVG('ki', fu, 'ghost')) && !/animateTransform/.test(Z.bSVG('ki', fu)), 'かげの 絵と うごきを へらす せっていでは うごかない');
+for (const c of Z.COMBOS) for (const cls of ['', 'ghost']) chk(Z.cSVG(c.id, cls), c.id + cls);
+ok(!bad.length, `13しゅるい × ${Z.KINDS.length}つ と くみあわせ ${Z.COMBOS.length}の 絵` + (bad.length ? '：' + bad.join(' ') : ''));
+const Zm = load({}, false), moving = ['mill', 'aqua', 'light', 'ferris', 'rocket', 'sky'];
+ok(/animateTransform/.test(Zm.bSVG('ki', Z.KID.fu)) && moving.every(id => /<animate/.test(Zm.cSVG(id))), 'ふうしゃ・すいしゃ・さかな・とうだい・かんらんしゃ・ロケット・そらの おしろが うごく');
+ok(!/<animate/.test(Zm.bSVG('ki', Z.KID.fu, 'ghost')) && !moving.some(id => /<animate/.test(Zm.cSVG(id, 'ghost')) || /<animate/.test(Z.cSVG(id))), 'かげの 絵と うごきを へらす せっていでは うごかない');
 
 console.log('[出かた]');
 const N = 200000, cnt = {}, rec = [], tier = { n: 0, r: 0, s: 0 }; let pageBad = 0;
@@ -64,7 +68,7 @@ firsts.sort((a, b) => a - b);
 const med = firsts[firsts.length >> 1];
 ok(med <= 12, `さいしょの いえまで（まんなかの 値）${med}まい`);
 
-console.log('[たてる]');
+console.log('[おなじ ざいりょうで たてる]');
 Z.TW.c.ki = 2;
 ok(!Z.tReady('ki'), '2まいでは たたない');
 Z.tGive('ki');
@@ -72,23 +76,30 @@ ok(Z.tReady('ki') && Z.tBuild('ki') === 0 && Z.tHas('ki', 0), '3まいで いえ
 ok(!Z.tReady('ki') && Z.tBuild('ki') === -1, 'つぎは 6まいまで たたない');
 Z.TW.c.ki = 10;
 ok(Z.tBuild('ki') === 1 && Z.tBuild('ki') === 2 && Z.tBuild('ki') === 3 && Z.tBuild('ki') === -1, '10まいで とう・ふうしゃ・おしろ（1つずつ タップ）');
-ok(Z.tNext('ki') === Z.KID.tt && Z.tCount('ki') === 4, 'つぎは とけいとう');
+ok(Z.tNext('ki') === -1 && Z.tCount('ki') === 4, 'おしろで ぜんぶ');
+
+console.log('[くみあわせで たてる]');
+Object.assign(Z.TW.c, { wa: 2 });
+ok(!Z.cReady('farm') && Z.cLeft(Z.CB.farm) === 1 && !Z.cBuild('farm'), 'のうじょう（わら3・き3）：わら 2まいでは たたない（あと 1こ）');
+Z.tGive('wa');
+ok(Z.cReady('farm') && Z.cBuild('farm') && Z.cHas('farm') && !Z.cReady('farm') && !Z.cBuild('farm'), 'わら 3まいで たつ。2かいめは たたない');
+ok(Z.TW.c.wa === 3 && Z.TW.c.ki === 10, 'たてても ざいりょうは へらない');
 let saved = JSON.parse(store['sansu8.town']);
-ok(saved.v === 2 && saved.c.ki === 10 && saved.k.ki.join() === 'ie,to,fu,sh' && saved.b.ki === 3 && saved.n >= 1, '記録に のこる（前の 版の b も 3）');
-Z.TW.c.ki = 99;
-for (let i = 0; i < 9; i++) Z.tBuild('ki');
-ok(Z.tCount('ki') === 8 && Z.tNext('ki') === -1 && !Z.tReady('ki'), '25まい いじょうで ぜんぶ たって おわり');
+ok(saved.v === 3 && saved.k.ki.join() === 'ie,to,fu,sh' && saved.b.ki === 3 && saved.x.join() === 'farm', '記録に のこる（v:3、x に くみあわせ、前の 版の b も）');
+Object.assign(Z.TW.c, { dm: Z.CB.sky.need.dm - 1, su: 10, gl: 10 });
+ok(!Z.cReady('sky') && Z.cLeft(Z.CB.sky) === 1, `そらの おしろは ダイヤ ${Z.CB.sky.need.dm}まい いる`);
 
 console.log('[前の 版の 記録から うつす]');
-const old = { 'sansu8.town': JSON.stringify({ v: 1, n: 30, c: { ki: 12, rg: 7, is: 3, zz: 5 }, r: ['ki', 'rg', '??'], b: { ki: 3, rg: 2, is: 1, zz: 2 } }) };
-const Zo = load(old);
-ok(Zo.TW.k.ki.join() === 'ie,to,sh' && Zo.TW.k.rg.join() === 'ie,to' && Zo.TW.k.is.join() === 'ie' && !Zo.TW.k.zz, 'いえ・とう・おしろは たったまま');
-ok(Zo.tNext('ki') === Zo.KID.fu && Zo.tReady('ki') && !Zo.tReady('rg'), 'あいだの ふうしゃが ひかる（12まい）。7まいの レンガは まだ');
-ok(Zo.tBuild('ki') === Zo.KID.fu && Zo.TW.k.ki.join() === 'ie,to,fu,sh' && Zo.tNext('ki') === Zo.KID.tt && !Zo.tReady('ki'), 'ふうしゃを たてると つぎは とけいとう（13まい）');
-saved = JSON.parse(old['sansu8.town']);
-ok(saved.v === 2 && saved.b.ki === 3 && saved.b.rg === 2 && saved.k.rg.join() === 'ie,to', 'うつした 記録を 書く');
-const Zb = load({ 'sansu8.town': JSON.stringify({ n: 'x', c: { ki: '9' }, k: { ki: ['ie', 'xx', 'ie', 'to'], zz: ['ie'], rg: 'ie' }, b: { ki: 'q' } }) });
-ok(Zb.TW.k.ki.join() === 'ie,to' && !Zb.TW.k.zz && !Zb.TW.k.rg && Zb.TW.n === 9, 'おかしな 値は すてて 読む');
+const v1 = { 'sansu8.town': JSON.stringify({ v: 1, n: 30, c: { ki: 12, rg: 7, is: 3, zz: 5 }, r: ['ki', 'rg', '??'], b: { ki: 3, rg: 2, is: 1, zz: 2 } }) };
+const Z1 = load(v1);
+ok(Z1.TW.k.ki.join() === 'ie,to,sh' && Z1.TW.k.rg.join() === 'ie,to' && Z1.TW.k.is.join() === 'ie' && !Z1.TW.k.zz && !Z1.TW.x.length, 'v1：いえ・とう・おしろは たったまま');
+ok(Z1.tNext('ki') === Z1.KID.fu && Z1.tReady('ki') && !Z1.tReady('rg'), 'v1：あいだの ふうしゃが ひかる（12まい）。7まいの レンガは まだ');
+const v2 = { 'sansu8.town': JSON.stringify({ v: 2, n: 80, c: { ki: 15, wa: 14 }, r: ['ki'], k: { ki: ['ie', 'to', 'fu', 'sh', 'tt'], wa: ['ie', 'to', 'fu', 'sh', 'tt', 'py', 'oo', 'so'] }, b: { ki: 3, wa: 3 } }) };
+const Z2 = load(v2);
+ok(Z2.TW.k.ki.join() === 'ie,to,fu,sh' && Z2.TW.k.wa.join() === 'ie,to,fu,sh', 'v2：おなじ ざいりょうの たてものは おしろまで のこる');
+ok(Z2.TW.x.join() === 'clock,pyra,bigc,sky', 'v2：とけいとう・ピラミッド・おおきな おしろ・そらの おしろは くみあわせの たてものに うつる');
+const Zb = load({ 'sansu8.town': JSON.stringify({ n: 'x', c: { ki: '9' }, k: { ki: ['ie', 'xx', 'ie', 'to'], zz: ['ie'], rg: 'ie' }, x: ['farm', 'zz', 'farm', 'school'], b: { ki: 'q' } }) });
+ok(Zb.TW.k.ki.join() === 'ie,to' && !Zb.TW.k.zz && !Zb.TW.k.rg && Zb.TW.n === 9 && Zb.TW.x.join() === 'farm,school', 'おかしな 値は すてて 読む');
 
 console.log(fails ? `\n${fails} NG` : '\nALL OK');
 process.exit(fails ? 1 : 0);
