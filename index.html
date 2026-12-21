@@ -236,6 +236,30 @@ table.xt td.xl{color:var(--blue);font-weight:900;font-size:18px}
 .cat.k7{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:86px;background:#6A4CB8;border-color:#6A4CB8;color:#fff;box-shadow:0 4px 0 #4A338A}
 .cat.k7 svg{color:#fff}.cat.k7 small{color:#fff;opacity:.9}
 .cat.k7:active{box-shadow:0 1px 0 #4A338A}
+.k7lead{margin:4px 0 14px;font-size:18px;color:var(--muted)}
+.k7list{display:grid;gap:12px}
+.k7card{display:grid;grid-template-columns:168px 1fr auto;gap:14px;align-items:center;padding:12px;background:var(--card);border:2.5px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--tile-shadow)}
+.k7pic{position:relative;display:block;width:168px;aspect-ratio:16/9;padding:0;border:2px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k7pic img{display:block;width:100%;height:100%;object-fit:cover}
+.k7play{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:rgba(106,76,184,.95);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;padding-left:2px;box-sizing:border-box;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.k7info{min-width:0}
+.k7info b{display:block;font-size:20px;line-height:1.35}
+.k7info small{display:block;margin-top:2px;font-size:14px;color:var(--muted);line-height:1.6}
+.k7no{color:#6A4CB8}
+.k7tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.k7tags:empty{display:none}
+.k7tag{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.k7tag.seen{background:#E3F5EC;color:#2F7D57}
+.k7btns{display:grid;gap:8px}
+.k7btns button{min-width:118px;min-height:46px;border-radius:12px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k7vbtn{border:0;background:#6A4CB8;color:#fff;box-shadow:0 3px 0 #4A338A}
+.k7qbtn{border:2.5px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--tile-shadow)}
+.k7btns button:active{transform:translateY(2px);box-shadow:none}
+.k7mix{margin-top:18px}
+.k7vwrap{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;border:2px solid var(--ink)}
+.k7vwrap video{display:block;width:100%;height:100%;background:#000}
+#k7vGo.go{background:#6A4CB8;box-shadow:0 4px 0 #4A338A;animation:nudge 1s ease-in-out infinite}
+@media (max-width:560px){.k7card{grid-template-columns:120px 1fr}.k7pic{width:120px}.k7btns{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 .k7b{display:inline-block;margin:0 8px;padding:1px 10px;border-radius:999px;background:#6A4CB8;color:#fff;font-size:13px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
 .amcard{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:22px 22px 18px;max-width:640px;margin:18px auto}
 .amcard h2{margin:0 0 2px;font-size:26px}
@@ -573,9 +597,9 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="6"/><circle cx="14" cy="14" r="2" style="fill:currentColor;stroke:none"/><circle cx="26" cy="14" r="2" style="fill:currentColor;stroke:none"/><circle cx="20" cy="20" r="2" style="fill:currentColor;stroke:none"/><circle cx="14" cy="26" r="2" style="fill:currentColor;stroke:none"/><circle cx="26" cy="26" r="2" style="fill:currentColor;stroke:none"/></svg>
         <span><b>ぜんぶ まぜる（5もん）</b><small>本番と おなじ わりあいで でるよ</small></span>
       </button>
-      <button class="cat k7" data-cat="kyu7" type="button">
+      <button class="cat k7" id="k7Btn" type="button">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35h8v-7h8v-7h8v-7h6"/><path d="M13 4.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z" style="fill:currentColor;stroke:none"/></svg>
-        <span><b>7きゅうに ちょうせん（5もん）</b><small>5ねんせいの もんだい（しょうすう・めんせき・へいきん など）</small></span>
+        <span><b>7きゅうに ちょうせん</b><small>どうがを みて、5ねんせいの もんだいを とこう</small></span>
       </button>
     </div>
 
@@ -600,7 +624,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
       <label class="opt-row"><input type="checkbox" id="optFrame" checked> わり算・かけ算・小数のたし算ひき算では、メモ欄に筆算の形（数字の並びと線）をうすく出す。外すと、筆算を自分で並べるところから練習できます。</label>
           <p>「けいさんタイムアタック」は本番の計算12問（大問1と同じ構成）を本番レベルで続けて解き、かかった時間を計ります。途中では○×を出さず、最後にまとめて結果と1問ごとの秒数が出ます。目安は12問15分（1問60秒）。全問正解の最速タイムを記録として残します。</p>
       <p>「けんていの あさ」は、検定当日の朝に車の中などで使う10問です。「えらぶ」形式・メモなしで、0の数（kgとg、kmとm、1000を何こ）、45分から次の時までの時間、円の中の三角形、数字カード、グラフの2本の線、がい数（百の位まで）、変わり方の逆、クイズの推理、正午をまたぐ時刻を1問ずつ出し、最後は九九のわり算で終わります。数はふだんの大きさで、始める前と終わったあとに「きょうの やくそく」を表示します。</p>
-      <p>「7きゅうに ちょうせん」は、7級（小学5年程度）の問題を5問出します。小数×小数・小数÷小数とその文章題、三角形・平行四辺形・台形の面積、直方体・立方体の体積、三角形・四角形の角、平均、倍数・約数（最小公倍数・最大公約数）です。まだ習っていない内容なので、まちがえたあとの「たしかめかた」で公式や解き方を一緒に確かめてください。</p>
+      <p>「7きゅうに ちょうせん」には、7級（小学5年程度）で新しく出てくる7つの分野（小数のかけ算、小数のわり算、三角形・平行四辺形・台形の面積、直方体・立方体の体積、三角形・四角形の角、平均、倍数と約数）があります。分野ごとに1分〜1分半ほどの動画（字幕つき・音声なし）があり、見終わるとそのままその分野の問題5問に進めます。一覧には、動画を見たかどうかと、最後に解いたときの正解数が出ます。いちばん下の「ぜんぶの しゅるいを まぜて 5もん」は、7つの分野から5問をまぜて出します。まちがえたあとの「たしかめかた」でも、公式や解き方を確かめられます。</p>
       <label class="opt-row"><input type="checkbox" id="optMix7" checked> 分野ごとの練習と「ぜんぶ まぜる」（5問）に、7級の問題を1問まぜる。2〜5問目のどれかに「7きゅうの もんだい」の しるしを付けて出します。とけい・グラフ・きまりの分野と、「本番と おなじ 30もん」「タイムアタック」「けんていの あさ」には まぜません。</label>
       <p>「まちづくり」：正解した問題1問ごとに、建物の材料カードが1枚もらえます。カードはその回の終わりに宝箱から出ます（途中で「やめる」を押しても、正解した分はもらえています）。1回ぶんをぜんぶ正解（やりなおしを除く）するともう1枚、「本番と おなじ 30もん」で21問以上正解するとダイヤが1枚つきます。材料は13種類（ノーマル8・レア4〈金色〉・スーパーレア1〈にじ色のダイヤ〉）で、出る割合はほかのアプリと同じくノーマル約80%・レア約17%・スーパーレア約3%、10枚めごとにかならずレア以上が出ます。まだ持っていない材料と、あと少しで建物が建つ材料が出やすくなっています（はじめは5〜10枚ほどで最初の家が建ちます）。同じ材料が3枚で家、6枚で塔、8枚で風車、10枚で城が建てられます。さらに、いろいろな材料を組み合わせると、学校（レンガ7・木7・ガラス6）やロケット（銀8・鉄8・ガラス9）など20種類の建物が建てられます（材料は建てても減りません。光っているところをタップすると建ち、建てた建物をタップすると大きく見られます）。全部で72の建物があります。材料と建物はこの端末に保存され、「きろくを すべて けす」では消えません。</p>
       <p id="verNote" hidden></p>
@@ -695,6 +719,25 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
     <button id="gohome" class="btn" type="button">はじめに もどる</button>
   </section>
 
+  <section id="k7menu" class="screen" hidden>
+    <div class="bar">
+      <button id="k7Back" class="link" type="button">もどる</button>
+      <span class="qcat">7きゅうに ちょうせん</span>
+    </div>
+    <p class="k7lead">どうがを みてから、もんだいを とこう。</p>
+    <div id="k7list" class="k7list"></div>
+    <button id="k7Mix" class="btn-primary k7mix" type="button">ぜんぶの しゅるいを まぜて 5もん</button>
+  </section>
+
+  <section id="k7video" class="screen" hidden>
+    <div class="bar">
+      <button id="k7vBack" class="link" type="button">もどる</button>
+      <span id="k7vTitle" class="qcat"></span>
+    </div>
+    <div class="k7vwrap"><video id="k7v" playsinline webkit-playsinline controls preload="metadata"></video></div>
+    <button id="k7vGo" class="btn-primary" type="button">もんだいを とく（5もん）</button>
+  </section>
+
   <section id="records" class="screen" hidden>
     <div class="bar">
       <button id="recBack" class="link" type="button">もどる</button>
@@ -730,7 +773,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
 <script>
 (function(){
 'use strict';
-const APP_VER = '20261221-f9516d';
+const APP_VER = '20261221-67ed2e';
 /* Claudeの外（GitHub Pages など）で ひらいたとき：記録は この端末の中に保存する */
 const STANDALONE = !window.claude && window.top === window;
 const LV_KEY='sansu8.level';
@@ -2338,7 +2381,7 @@ function polyFromAngles(angs){
     const e2=[Math.cos(dirs[2]*R),Math.sin(dirs[2]*R)],e3=[Math.cos(dirs[3]*R),Math.sin(dirs[3]*R)],r=[-P[2][0],-P[2][1]];
     const det=e2[0]*e3[1]-e2[1]*e3[0];if(Math.abs(det)<1e-6)continue;
     const L2=(r[0]*e3[1]-r[1]*e3[0])/det,L3=(e2[0]*r[1]-e2[1]*r[0])/det;
-    if(L2<L0*0.45||L3<L0*0.45)continue;
+    if(L2<L0*0.5||L3<L0*0.5)continue;
     P.push([P[2][0]+L2*e2[0],P[2][1]+L2*e2[1]]);
     return P;
   }
@@ -2363,7 +2406,9 @@ function svgK7Angles(angs,lab){
       const dist=Math.max(30,rl/half+5,22+hw*Math.abs(bx)+8*Math.abs(by));
       const tx=v[0]+bx*dist,ty=v[1]+by*dist+5,bo=k7Box(tx,ty,lab[i],'middle');
       const nearV=Q.some(q=>Math.max(bo.x1-q[0],0,q[0]-bo.x2)**2+Math.max(bo.y1-q[1],0,q[1]-bo.y2)**2<18*18);
-      if(nearV||labs.some(c=>k7BoxHit(bo,c))||Q.some((q,j)=>k7SegHit(q,Q[(j+1)%n],bo)))bad=true;
+      /* 文字は 自分の 角に いちばん 近く（となりの 角と まぎれない） */
+      const own=Math.hypot(tx-v[0],ty-5-v[1]),other=Math.min(...Q.filter((_,j)=>j!==i).map(q=>Math.hypot(tx-q[0],ty-5-q[1])));
+      if(nearV||own>other*0.8||labs.some(c=>k7BoxHit(bo,c))||Q.some((q,j)=>k7SegHit(q,Q[(j+1)%n],bo)))bad=true;
       labs.push(bo);
       s+=T_(k1(tx),k1(ty),lab[i]);
     }
@@ -2402,7 +2447,7 @@ function g7DecDiv(){
 }
 /* 小数の 文章題 */
 function g7DecWord(){
-  const mode=pick(['mul','div','price']);
+  const mode=(FORCE==='mul'||FORCE==='div'||FORCE==='price')?FORCE:pick(['mul','div','price']);
   if(mode==='price'){
     const yen=pick([60,80,90,120,140,160,180,240]),L=pick([5,15,25,35,45,12,16,24,32]);
     if((yen*L)%10)return null;
@@ -2591,6 +2636,18 @@ const CATS={
 };
 CATS.all={label:'ぜんぶ まぜる',gens:[].concat(CATS.keisan.gens,CATS.menseki.gens,CATS.bunsu.gens,CATS.tokei.gens,CATS.graph.gens,CATS.bunshou.gens,CATS.zukei.gens,CATS.kimari.gens)};
 CATS.kyu7={label:'7きゅうに ちょうせん',gens:K7GENS};
+/* 7きゅうの 分野（どうが ＋ 5もん）。id は 記録（sansu8.k7）の キーなので 変えない。v は videos/ の ファイル名 */
+const K7U=[
+ {id:'k7u1',v:'k7-1',no:'①',t:'しょうすうの かけざん',s:'2.3 × 1.4、0.3 × 0.2',gens:[g7DecMul,g7DecMul,g7DecMul,withF(g7DecWord,'mul'),withF(g7DecWord,'price')]},
+ {id:'k7u2',v:'k7-2',no:'②',t:'しょうすうの わりざん',s:'7.2 ÷ 1.2、3.51 ÷ 1.3',gens:[g7DecDiv,g7DecDiv,g7DecDiv,g7DecDiv,withF(g7DecWord,'div')]},
+ {id:'k7u3',v:'k7-3',no:'③',t:'めんせき',s:'三角形《さんかくけい》・平行四辺形《へいこうしへんけい》・台形《だいけい》',gens:[g7Area]},
+ {id:'k7u4',v:'k7-4',no:'④',t:'たいせき',s:'直方体《ちょくほうたい》・立方体《りっぽうたい》',gens:[g7Volume]},
+ {id:'k7u5',v:'k7-5',no:'⑤',t:'かくの おおきさ',s:'三角形《さんかくけい》・四角形《しかくけい》の 角《かく》',gens:[g7AngleSum]},
+ {id:'k7u6',v:'k7-6',no:'⑥',t:'へいきん',s:'ならして おなじに する',gens:[g7Average]},
+ {id:'k7u7',v:'k7-7',no:'⑦',t:'ばいすうと やくすう',s:'公倍数《こうばいすう》・公約数《こうやくすう》',gens:[g7Multiple]}
+];
+K7U.forEach(u=>{CATS[u.id]={label:'7きゅう '+u.no+' '+u.t,gens:u.gens};});
+const K7CAT=c=>c==='kyu7'||/^k7u\d$/.test(c||'');
 const EXAM=[
  {label:'計算',slots:[[gAdd33],[gSub44],[gMul21],[gMul22],[gDivKuku],[gDiv1],[gDiv2],[gMixed],[withF(gDecAddSub,'+')],[withF(gDecAddSub,'-')],[gFracAdd],[gFracSub]]},
  {label:'数と単位',slots:[[gBigNum,gOku],[gUnits,gSec],[gDecPlace,gDec3]]},
@@ -2678,7 +2735,7 @@ let mix7On=true;
 try{if(window.localStorage&&localStorage.getItem(MIX7_KEY)==='0')mix7On=false;}catch(e){}
 function k7GensFor(cat){return cat==='all'?K7GENS:K7GENS.filter(g=>(g.homes||[]).includes(cat));}
 function mixK7(cat,qs){
-  if(!mix7On||cat==='kyu7'||qs.length<5)return qs;
+  if(!mix7On||K7CAT(cat)||qs.length<5)return qs;
   const gs=k7GensFor(cat);if(!gs.length)return qs;
   const q=makeOne(pick(gs));if(!q)return qs;
   qs[ri(1,qs.length-1)]=q;
@@ -3088,6 +3145,8 @@ const penSvg=(d,cls)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="none" ari
 const miniSvg=d=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}"/></svg>`;
 
 function show(id){
+  if(id!=='k7video'){const kv=document.getElementById('k7v');if(kv&&!kv.paused){try{kv.pause();}catch(e){}}}
+  if(id==='result'){const g=document.getElementById('gohome');if(g)g.textContent=(S.mode==='practice'&&K7CAT(S.cat))?'7きゅうの メニューに もどる':'はじめに もどる';}
   document.querySelectorAll('.screen').forEach(el=>{el.hidden=(el.id!==id);});
   document.querySelector('.wrap').classList.toggle('quizmode',id==='quiz');
   if(id==='home')townHome();
@@ -3111,7 +3170,7 @@ function renderDots(){
 function renderQ(){
   const q=S.qs[S.i];
   $('#qcat').textContent=S.mode==='exam'?(S.inLater?'とばした もんだい':'本番もぎ'):S.mode==='ta'?'タイムアタック':S.mode==='morning'?'けんていの あさ':(S.retry?'やりなおし':CATS[S.cat].label);
-  if(q.k7&&S.cat!=='kyu7'){const b=document.createElement('span');b.className='k7b';b.textContent='7きゅうの もんだい';$('#qcat').appendChild(b);}
+  if(q.k7&&!K7CAT(S.cat)){const b=document.createElement('span');b.className='k7b';b.textContent='7きゅうの もんだい';$('#qcat').appendChild(b);}
   $('#qtimer').hidden=!(S.mode==='exam'||S.mode==='ta');if(S.mode!=='ta')$('#qtimer').classList.remove('ta');$('#skipBtn').hidden=S.mode!=='exam';
   renderDots();
   const lead=$('#qlead');lead.innerHTML=q.lead||'';lead.hidden=!q.lead;
@@ -3313,8 +3372,9 @@ function renderResult(){
     }
   }else{hmEl.hidden=true;hmEl.innerHTML='';}
   const missed=S.qs.filter((q,j)=>!(S.res[j]&&S.res[j].ok));
-  $('#missed').innerHTML=missed.length?`<h2>まちがえた もんだい</h2><ul>${missed.map(q=>`<li><span class="mq">${q.k7&&S.cat!=='kyu7'?'<span class="k7b">7きゅう</span>':''}${q.summary}</span><span class="ma"><em>こたえ</em>${q.answer}</span></li>`).join('')}</ul>`:'';
+  $('#missed').innerHTML=missed.length?`<h2>まちがえた もんだい</h2><ul>${missed.map(q=>`<li><span class="mq">${q.k7&&!K7CAT(S.cat)?'<span class="k7b">7きゅう</span>':''}${q.summary}</span><span class="ma"><em>こたえ</em>${q.answer}</span></li>`).join('')}</ul>`:'';
   $('#retry').hidden=!missed.length;
+  if(/^k7u\d$/.test(S.cat)&&!S.retry&&S.mode==='practice'&&N>0){K7S.s[S.cat]={o:n,n:N,d:today()};k7Save();}
   townReward({perfect:!S.retry&&n===N&&N>0});
 }
 
@@ -4246,7 +4306,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBView();});
 townHome();
 
 document.querySelectorAll('.cat[data-cat]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.cat)));
-$('#quit').addEventListener('click',()=>{if(S.mode==='exam'){renderResult();return;}clearInterval(S.timer);if(S.mode==='ta'){S.ta=null;S.mode='practice';}saveRound();show('home');});
+$('#quit').addEventListener('click',()=>{if(S.mode==='exam'){renderResult();return;}clearInterval(S.timer);if(S.mode==='ta'){S.ta=null;S.mode='practice';}saveRound();if(S.mode==='practice'&&K7CAT(S.cat))k7Menu();else show('home');});
 $('#next').addEventListener('click',()=>{
   if(S.i<S.qs.length-1){S.i++;renderQ();try{window.scrollTo(0,0);}catch(e){}}
   else renderResult();
@@ -4263,7 +4323,7 @@ $('#amBack').addEventListener('click',()=>show('home'));
 $('#amList').innerHTML=AM_RULES.map(r=>`<li>${r}</li>`).join('');
 $('#skipBtn').addEventListener('click',examSkip);
 $('#again').addEventListener('click',()=>{if(S.mode==='exam')startExam();else if(S.mode==='ta')startTA();else if(S.mode==='morning')beginMorning();else start(S.cat);});
-$('#gohome').addEventListener('click',()=>show('home'));
+$('#gohome').addEventListener('click',()=>{if(S.mode==='practice'&&K7CAT(S.cat))k7Menu();else show('home');});
 $('#recOpen').addEventListener('click',openRecords);
 $('#recBack').addEventListener('click',()=>show('home'));
 $('#recClear').addEventListener('click',async()=>{
@@ -4286,6 +4346,48 @@ $('#padToggle').addEventListener('click',()=>setPadOpen($('#qpad').classList.con
 const opt=$('#optFrame');
 opt.checked=frameOn;
 opt.addEventListener('change',()=>{frameOn=opt.checked;try{localStorage.setItem(PREF_KEY,frameOn?'1':'0');}catch(e){}});
+/* ===== 7きゅうの どうがと 分野ごとの もんだい ===== */
+const K7_KEY='sansu8.k7';   // {v:{分野id:みた日}, s:{分野id:{o:せいかい,n:もん数,d:日}}}
+let K7S={v:{},s:{}};
+try{const o=JSON.parse(localStorage.getItem(K7_KEY)||'null');if(o&&typeof o==='object'){
+  const ok=id=>K7U.some(u=>u.id===id);
+  if(o.v&&typeof o.v==='object')Object.keys(o.v).forEach(k=>{if(ok(k)&&typeof o.v[k]==='string')K7S.v[k]=o.v[k];});
+  if(o.s&&typeof o.s==='object')Object.keys(o.s).forEach(k=>{const x=o.s[k];if(ok(k)&&x&&Number.isFinite(x.o)&&Number.isFinite(x.n))K7S.s[k]={o:x.o,n:x.n,d:String(x.d||'')};});
+}}catch(e){}
+function k7Save(){try{localStorage.setItem(K7_KEY,JSON.stringify(K7S));}catch(e){}}
+let K7CUR=null;
+function k7Menu(){
+  $('#k7list').innerHTML=K7U.map(u=>{
+    const seen=K7S.v[u.id],sc=K7S.s[u.id];
+    return `<div class="k7card" data-u="${u.id}"><button class="k7pic" type="button" data-u="${u.id}" aria-label="${u.t}の どうが"><img src="videos/${u.v}-s.jpg" alt=""><span class="k7play">▶</span></button>`+
+      `<div class="k7info"><b><span class="k7no">${u.no}</span> ${u.t}</b><small>${rb(u.s)}</small><div class="k7tags">${seen?'<span class="k7tag seen">どうがを みたよ</span>':''}${sc?`<span class="k7tag">さいご ${sc.o}/${sc.n}もん</span>`:''}</div></div>`+
+      `<div class="k7btns"><button class="k7vbtn" type="button" data-u="${u.id}">▶ どうが</button><button class="k7qbtn" type="button" data-u="${u.id}">もんだい</button></div></div>`;
+  }).join('');
+  $('#k7list').querySelectorAll('.k7pic,.k7vbtn').forEach(b=>b.addEventListener('click',()=>k7Play(b.dataset.u)));
+  $('#k7list').querySelectorAll('.k7qbtn').forEach(b=>b.addEventListener('click',()=>start(b.dataset.u)));
+  show('k7menu');
+}
+function k7Play(id){
+  const u=K7U.find(x=>x.id===id);if(!u)return;
+  K7CUR=u;
+  $('#k7vTitle').textContent='7きゅう '+u.no+' '+u.t;
+  const v=$('#k7v');
+  v.poster='videos/'+u.v+'.jpg';v.src='videos/'+u.v+'.mp4';
+  try{v.load();}catch(e){}
+  const g=$('#k7vGo');g.classList.remove('go');g.textContent='もんだいを とく（5もん）';
+  show('k7video');
+}
+function k7Seen(){
+  if(!K7CUR||K7S.v[K7CUR.id]===today())return;
+  K7S.v[K7CUR.id]=today();k7Save();
+}
+$('#k7v').addEventListener('timeupdate',()=>{const v=$('#k7v');if(v.duration&&v.currentTime>v.duration-2)k7Seen();});
+$('#k7v').addEventListener('ended',()=>{k7Seen();const g=$('#k7vGo');g.classList.add('go');g.textContent='みおわったね！ もんだいを とこう（5もん）';});
+$('#k7vGo').addEventListener('click',()=>{if(K7CUR)start(K7CUR.id);});
+$('#k7vBack').addEventListener('click',k7Menu);
+$('#k7Back').addEventListener('click',()=>show('home'));
+$('#k7Btn').addEventListener('click',k7Menu);
+$('#k7Mix').addEventListener('click',()=>start('kyu7'));
 const optM=$('#optMix7');
 optM.checked=mix7On;
 optM.addEventListener('change',()=>{mix7On=optM.checked;try{localStorage.setItem(MIX7_KEY,mix7On?'1':'0');}catch(e){}});
@@ -4341,7 +4443,7 @@ if(STANDALONE&&/^https?:$/.test(location.protocol)){
   window.addEventListener('pageshow',e=>{if(e.persisted){UPD.visibleAt=Date.now();updCheck();}});
 }
 
-window.__QZ={Town:{T:TW,MATS,MAT,KINDS,TCOST,COMBOS,CB,cReady,cBuild,cHas,cSVG,pickMat,give:tGive,build:tBuild,ready:tReady,next:tNext,has:tHas,count:tCount,top:tTop,built:tBuilt,save:tSave,svg:bSVG,icon:mIcon,home:townHome,open:openTown,get S(){return S;}},CATS,buildRound,makeOne,mk,dec,mixed,improper,hissanOps,plain,K7:{GENS:K7GENS,gensFor:k7GensFor,get mix(){return mix7On;},set mix(v){mix7On=!!v;}},buildExam,buildMorning,openRecords,specOf,checkTyped,typedText,setMode(m){answerMode=m;},setLevel(l){LV=l;},get pend(){return pending;},setDB(x){DBX=x;DBstate=x?'ok':'off';},localDB,UPD,updCheck,get APP_VER(){return APP_VER;}};
+window.__QZ={Town:{T:TW,MATS,MAT,KINDS,TCOST,COMBOS,CB,cReady,cBuild,cHas,cSVG,pickMat,give:tGive,build:tBuild,ready:tReady,next:tNext,has:tHas,count:tCount,top:tTop,built:tBuilt,save:tSave,svg:bSVG,icon:mIcon,home:townHome,open:openTown,get S(){return S;}},CATS,buildRound,makeOne,mk,dec,mixed,improper,hissanOps,plain,K7:{GENS:K7GENS,U:K7U,menu:k7Menu,play:k7Play,get S(){return K7S;},gensFor:k7GensFor,get mix(){return mix7On;},set mix(v){mix7On=!!v;}},buildExam,buildMorning,openRecords,specOf,checkTyped,typedText,setMode(m){answerMode=m;},setLevel(l){LV=l;},get pend(){return pending;},setDB(x){DBX=x;DBstate=x?'ok':'off';},localDB,UPD,updCheck,get APP_VER(){return APP_VER;}};
 })();
 </script>
 </body>

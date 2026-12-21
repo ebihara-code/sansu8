@@ -192,12 +192,14 @@ function checkDec(q, errs) {
 const code = [
   cut("const LV_KEY='sansu8.level';", '/* ================= figures ================= */'),
   line(/^const NAMES=.*$/m), line(/^const nr=.*$/m), line(/^const T_=.*$/m),
+  line(/^let FORCE=null;$/m), line(/^const withF=.*$/m),
   cut('/* ================= 7きゅうに ちょうせん', '\nconst CATS={'),
+  cut('const K7U=[', '\nK7U.forEach('),
   cut('function hissanOps(f){', '\nfunction drawOps('),
   cut('function specOf(answerHtml){', '\nfunction fieldsFor('),
 ].join('\n');
 const env = { localStorage: { getItem: () => null, setItem() { } }, window: { localStorage: { getItem: () => null } }, plain: strip };
-const P = new Function(...Object.keys(env), code + '\nreturn {K7GENS,hissanOps,specOf,setLV(v){LV=v;}};')(...Object.values(env));
+const P = new Function(...Object.keys(env), code + '\nreturn {K7GENS,K7U,hissanOps,specOf,setLV(v){LV=v;}};')(...Object.values(env));
 const makeOne = g => { let q = null; for (let t = 0; t < 80 && !q; t++) q = g(); return q; };
 
 console.log('[しくみ]');
@@ -206,8 +208,25 @@ ok(P.K7GENS.map(g => g.name).join() === Object.keys(gids).join(), '7級の 問�
 const CAT = ['keisan', 'menseki', 'bunsu', 'tokei', 'graph', 'bunshou', 'zukei', 'kimari'];
 ok(P.K7GENS.every(g => g.homes && g.homes.length && g.homes.every(h => CAT.includes(h) && !['tokei', 'graph', 'kimari'].includes(h))), 'まぜる 先（homes）は けいさん・めんせき・しょうすう・ぶんしょうだい・ずけい');
 ok(Object.values(gids).every(id => html.includes(id + ":'7級：")), 'きろくの 名前（GIDJA）が ある');
-ok(html.includes("CATS.kyu7={label:'7きゅうに ちょうせん',gens:K7GENS};") && html.includes('data-cat="kyu7"'), '「7きゅうに ちょうせん」の 分野と ボタン');
-ok(html.includes("const MIX7_KEY='sansu8.mix7';") && html.includes('id="optMix7"') && /if\(!mix7On\|\|cat==='kyu7'\|\|qs\.length<5\)return qs;/.test(html) && html.includes('qs[ri(1,qs.length-1)]=q;'), 'まぜる 設定（sansu8.mix7）と、2〜5もんめに 1もん');
+ok(html.includes("CATS.kyu7={label:'7きゅうに ちょうせん',gens:K7GENS};") && html.includes('id="k7Btn"') && html.includes("start('kyu7')") && html.includes('id="k7menu"') && html.includes('id="k7video"'), '「7きゅうに ちょうせん」の ボタン・メニュー・どうがの 画面');
+ok(html.includes("const MIX7_KEY='sansu8.mix7';") && html.includes('id="optMix7"') && html.includes("if(!mix7On||K7CAT(cat)||qs.length<5)return qs;") && html.includes('qs[ri(1,qs.length-1)]=q;'), 'まぜる 設定（sansu8.mix7）と、2〜5もんめに 1もん（7きゅうの 回には まぜない）');
+console.log('[分野と どうが]');
+ok(P.K7U.map(u => u.id).join() === 'k7u1,k7u2,k7u3,k7u4,k7u5,k7u6,k7u7' && P.K7U.every((u, i) => u.v === 'k7-' + (i + 1)), '分野は 7つ（k7u1〜k7u7、どうがは k7-1〜k7-7）');
+{
+  const vdir = require('path').join(require('path').dirname(require('path').resolve(process.argv[2] || 'index.html')), 'videos');
+  const miss = P.K7U.flatMap(u => [u.v + '.mp4', u.v + '.jpg']).filter(f => !fs.existsSync(require('path').join(vdir, f)));
+  ok(!miss.length, 'どうがと ポスターの ファイルが ある' + (miss.length ? '：たりない ' + miss.join(' ') : ''));
+  const want = { k7u1: { k7decmul: 1, 'k7decword:mul': 1, 'k7decword:price': 1 }, k7u2: { k7decdiv: 1, 'k7decword:div': 1 }, k7u3: { k7area: 1 }, k7u4: { k7vol: 1 }, k7u5: { k7angle: 1 }, k7u6: { k7avg: 1 }, k7u7: { k7mult: 1 } };
+  for (const lv of ['normal', 'hard']) {
+    P.setLV(lv);
+    for (const u of P.K7U) {
+      const seen = {}; let bad = 0;
+      for (let i = 0; i < 300; i++) for (const g of u.gens) { const q = makeOne(g); if (!q) { bad++; continue; } const k = q.gid + (q.gid === 'k7decword' ? ':' + q.p.mode : ''); seen[k] = (seen[k] || 0) + 1; if (!want[u.id][k]) bad++; }
+      ok(!bad && Object.keys(want[u.id]).every(k => seen[k]), `${lv} ${u.id} ${u.t}：${Object.entries(seen).map(([k, v]) => k + ' ' + v).join('・')}`);
+    }
+  }
+  P.setLV('hard');
+}
 ok(!/CATS\.all=\{[^\n]*K7GENS/.test(html) && !/const EXAM=[\s\S]*?g7[A-Z][\s\S]*?const EXAM_SLOTS/.test(html), '本番の 配分（EXAM）と「ぜんぶ まぜる」の もとには 入れない');
 
 console.log('[問題と 答え]');
