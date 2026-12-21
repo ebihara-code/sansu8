@@ -214,8 +214,27 @@ console.log('[分野と どうが]');
 ok(P.K7U.map(u => u.id).join() === 'k7u1,k7u2,k7u3,k7u4,k7u5,k7u6,k7u7' && P.K7U.every((u, i) => u.v === 'k7-' + (i + 1)), '分野は 7つ（k7u1〜k7u7、どうがは k7-1〜k7-7）');
 {
   const vdir = require('path').join(require('path').dirname(require('path').resolve(process.argv[2] || 'index.html')), 'videos');
-  const miss = P.K7U.flatMap(u => [u.v + '.mp4', u.v + '.jpg']).filter(f => !fs.existsSync(require('path').join(vdir, f)));
-  ok(!miss.length, 'どうがと ポスターの ファイルが ある' + (miss.length ? '：たりない ' + miss.join(' ') : ''));
+  const miss = P.K7U.flatMap(u => [u.v + '.mp4', u.v + '.jpg', u.v + '-s.jpg']).concat(['k7-say.json']).filter(f => !fs.existsSync(require('path').join(vdir, f)));
+  ok(!miss.length, 'どうが・ポスター・小さな 絵・こえの よみの ファイルが ある' + (miss.length ? '：たりない ' + miss.join(' ') : ''));
+  /* こえ（k7-say.json）：かなだけ・じゅんばん・動画の 長さの なか・こえが つぎの 字幕までに おさまる（video-src/lib.js の SAY_NEED と おなじ めやす） */
+  if (!miss.length) {
+    const say = JSON.parse(fs.readFileSync(require('path').join(vdir, 'k7-say.json'), 'utf8'));
+    const mp4dur = f => { const b = fs.readFileSync(f), i = b.indexOf('mvhd'), v = b[i + 4]; return v === 1 ? Number(b.readBigUInt64BE(i + 28)) / b.readUInt32BE(i + 24) : b.readUInt32BE(i + 20) / b.readUInt32BE(i + 16); };
+    const need = s => { const k = (s.match(/[ぁ-んァ-ヶー]/g) || []).length, p = (s.match(/[、。！？]/g) || []).length; return (k * 0.14 + p * 0.3 + 0.3) * 1.1 + 0.3; };
+    for (const u of P.K7U) {
+      const cs = say[u.v] || [], dur = mp4dur(require('path').join(vdir, u.v + '.mp4')), probs = [];
+      if (cs.length < 10) probs.push('こえが すくない');
+      cs.forEach((c, i) => {
+        if (!Array.isArray(c) || typeof c[0] !== 'number' || typeof c[1] !== 'string') { probs.push('かたち'); return; }
+        if (/[^ぁ-んァ-ヶー、。！？ ]/.test(c[1])) probs.push(`かな いがいの 字「${c[1]}」`);
+        if (i && c[0] <= cs[i - 1][0]) probs.push('じゅんばん');
+        const nxt = i + 1 < cs.length ? cs[i + 1][0] : dur;
+        if (c[0] >= dur) probs.push('動画より あと');
+        if (nxt - c[0] < need(c[1]) - 0.06) probs.push(`#${i} こえが おさまらない（${(nxt - c[0]).toFixed(2)} < ${need(c[1]).toFixed(2)}）`);
+      });
+      ok(!probs.length, `${u.v}：こえ ${cs.length}こ、動画 ${dur.toFixed(1)}びょう` + (probs.length ? '：' + [...new Set(probs)].slice(0, 4).join(' / ') : ''));
+    }
+  }
   const want = { k7u1: { k7decmul: 1, 'k7decword:mul': 1, 'k7decword:price': 1 }, k7u2: { k7decdiv: 1, 'k7decword:div': 1 }, k7u3: { k7area: 1 }, k7u4: { k7vol: 1 }, k7u5: { k7angle: 1 }, k7u6: { k7avg: 1 }, k7u7: { k7mult: 1 } };
   for (const lv of ['normal', 'hard']) {
     P.setLV(lv);

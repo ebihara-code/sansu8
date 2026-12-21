@@ -258,6 +258,8 @@ table.xt td.xl{color:var(--blue);font-weight:900;font-size:18px}
 .k7mix{margin-top:18px}
 .k7vwrap{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;border:2px solid var(--ink)}
 .k7vwrap video{display:block;width:100%;height:100%;background:#000}
+.k7voice{margin-left:auto;min-height:40px;padding:4px 16px;border-radius:999px;border:2.5px solid #6A4CB8;background:#6A4CB8;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k7voice[aria-pressed="false"]{background:var(--card);color:#6A4CB8}
 #k7vGo.go{background:#6A4CB8;box-shadow:0 4px 0 #4A338A;animation:nudge 1s ease-in-out infinite}
 @media (max-width:560px){.k7card{grid-template-columns:120px 1fr}.k7pic{width:120px}.k7btns{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 .k7b{display:inline-block;margin:0 8px;padding:1px 10px;border-radius:999px;background:#6A4CB8;color:#fff;font-size:13px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
@@ -624,7 +626,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
       <label class="opt-row"><input type="checkbox" id="optFrame" checked> わり算・かけ算・小数のたし算ひき算では、メモ欄に筆算の形（数字の並びと線）をうすく出す。外すと、筆算を自分で並べるところから練習できます。</label>
           <p>「けいさんタイムアタック」は本番の計算12問（大問1と同じ構成）を本番レベルで続けて解き、かかった時間を計ります。途中では○×を出さず、最後にまとめて結果と1問ごとの秒数が出ます。目安は12問15分（1問60秒）。全問正解の最速タイムを記録として残します。</p>
       <p>「けんていの あさ」は、検定当日の朝に車の中などで使う10問です。「えらぶ」形式・メモなしで、0の数（kgとg、kmとm、1000を何こ）、45分から次の時までの時間、円の中の三角形、数字カード、グラフの2本の線、がい数（百の位まで）、変わり方の逆、クイズの推理、正午をまたぐ時刻を1問ずつ出し、最後は九九のわり算で終わります。数はふだんの大きさで、始める前と終わったあとに「きょうの やくそく」を表示します。</p>
-      <p>「7きゅうに ちょうせん」には、7級（小学5年程度）で新しく出てくる7つの分野（小数のかけ算、小数のわり算、三角形・平行四辺形・台形の面積、直方体・立方体の体積、三角形・四角形の角、平均、倍数と約数）があります。分野ごとに1分〜1分半ほどの動画（字幕つき・音声なし）があり、見終わるとそのままその分野の問題5問に進めます。一覧には、動画を見たかどうかと、最後に解いたときの正解数が出ます。いちばん下の「ぜんぶの しゅるいを まぜて 5もん」は、7つの分野から5問をまぜて出します。まちがえたあとの「たしかめかた」でも、公式や解き方を確かめられます。</p>
+      <p>「7きゅうに ちょうせん」には、7級（小学5年程度）で新しく出てくる7つの分野（小数のかけ算、小数のわり算、三角形・平行四辺形・台形の面積、直方体・立方体の体積、三角形・四角形の角、平均、倍数と約数）があります。分野ごとに1分半〜2分ほどの動画（字幕つき）があり、見終わるとそのままその分野の問題5問に進めます。動画の説明の声は、iPadの読み上げ機能で流れます（動画の画面の「こえ：あり／なし」で切りかえます。読み上げが長いときは、読み終わるまで動画が少し止まります）。一覧には、動画を見たかどうかと、最後に解いたときの正解数が出ます。いちばん下の「ぜんぶの しゅるいを まぜて 5もん」は、7つの分野から5問をまぜて出します。まちがえたあとの「たしかめかた」でも、公式や解き方を確かめられます。</p>
       <label class="opt-row"><input type="checkbox" id="optMix7" checked> 分野ごとの練習と「ぜんぶ まぜる」（5問）に、7級の問題を1問まぜる。2〜5問目のどれかに「7きゅうの もんだい」の しるしを付けて出します。とけい・グラフ・きまりの分野と、「本番と おなじ 30もん」「タイムアタック」「けんていの あさ」には まぜません。</label>
       <p>「まちづくり」：正解した問題1問ごとに、建物の材料カードが1枚もらえます。カードはその回の終わりに宝箱から出ます（途中で「やめる」を押しても、正解した分はもらえています）。1回ぶんをぜんぶ正解（やりなおしを除く）するともう1枚、「本番と おなじ 30もん」で21問以上正解するとダイヤが1枚つきます。材料は13種類（ノーマル8・レア4〈金色〉・スーパーレア1〈にじ色のダイヤ〉）で、出る割合はほかのアプリと同じくノーマル約80%・レア約17%・スーパーレア約3%、10枚めごとにかならずレア以上が出ます。まだ持っていない材料と、あと少しで建物が建つ材料が出やすくなっています（はじめは5〜10枚ほどで最初の家が建ちます）。同じ材料が3枚で家、6枚で塔、8枚で風車、10枚で城が建てられます。さらに、いろいろな材料を組み合わせると、学校（レンガ7・木7・ガラス6）やロケット（銀8・鉄8・ガラス9）など20種類の建物が建てられます（材料は建てても減りません。光っているところをタップすると建ち、建てた建物をタップすると大きく見られます）。全部で72の建物があります。材料と建物はこの端末に保存され、「きろくを すべて けす」では消えません。</p>
       <p id="verNote" hidden></p>
@@ -733,6 +735,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
     <div class="bar">
       <button id="k7vBack" class="link" type="button">もどる</button>
       <span id="k7vTitle" class="qcat"></span>
+      <button id="k7vVoice" class="k7voice" type="button" aria-pressed="true" hidden>こえ：あり</button>
     </div>
     <div class="k7vwrap"><video id="k7v" playsinline webkit-playsinline controls preload="metadata"></video></div>
     <button id="k7vGo" class="btn-primary" type="button">もんだいを とく（5もん）</button>
@@ -773,7 +776,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
 <script>
 (function(){
 'use strict';
-const APP_VER = '20261221-ba0dd5';
+const APP_VER = '20261221-77a6cd';
 /* Claudeの外（GitHub Pages など）で ひらいたとき：記録は この端末の中に保存する */
 const STANDALONE = !window.claude && window.top === window;
 const LV_KEY='sansu8.level';
@@ -3145,7 +3148,7 @@ const penSvg=(d,cls)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="none" ari
 const miniSvg=d=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}"/></svg>`;
 
 function show(id){
-  if(id!=='k7video'){const kv=document.getElementById('k7v');if(kv&&!kv.paused){try{kv.pause();}catch(e){}}}
+  if(id!=='k7video'){const kv=document.getElementById('k7v');try{if(NAR.speaking||NAR.waiting||NAR.raf)narStop();}catch(e){}if(kv&&!kv.paused){try{kv.pause();}catch(e){}}}
   if(id==='result'){const g=document.getElementById('gohome');if(g)g.textContent=(S.mode==='practice'&&K7CAT(S.cat))?'7きゅうの メニューに もどる':'はじめに もどる';}
   document.querySelectorAll('.screen').forEach(el=>{el.hidden=(el.id!==id);});
   document.querySelector('.wrap').classList.toggle('quizmode',id==='quiz');
@@ -4366,25 +4369,132 @@ function k7Menu(){
   $('#k7list').querySelectorAll('.k7pic,.k7vbtn').forEach(b=>b.addEventListener('click',()=>k7Play(b.dataset.u)));
   $('#k7list').querySelectorAll('.k7qbtn').forEach(b=>b.addEventListener('click',()=>start(b.dataset.u)));
   show('k7menu');
+  k7LoadSay();
 }
 function k7Play(id){
   const u=K7U.find(x=>x.id===id);if(!u)return;
   K7CUR=u;
+  narStop();
   $('#k7vTitle').textContent='7きゅう '+u.no+' '+u.t;
   const v=$('#k7v');
-  v.poster='videos/'+u.v+'.jpg';v.src='videos/'+u.v+'.mp4';
+  v.poster='videos/'+u.v+'.jpg?v='+encodeURIComponent(APP_VER);v.src='videos/'+u.v+'.mp4?v='+encodeURIComponent(APP_VER);
   try{v.load();}catch(e){}
   const g=$('#k7vGo');g.classList.remove('go');g.textContent='もんだいを とく（5もん）';
   show('k7video');
+  /* こえの よみを 用意して、はじめの 1つ（題名）は この タップの なかで 読む（iPad では、さいしょの 読み上げは タップの なかで ないと 出ない） */
+  NAR.cues=(K7SAY&&K7SAY[u.v])||[];NAR.i=0;
+  if(narOn()&&NAR.cues.length&&NAR.cues[0][0]<1){NAR.i=1;narSay(NAR.cues[0][1]);}
+  else if(narOn()&&!K7SAY){narSay(u.t+'。');NAR.titled=true;}
+  if(!K7SAY)k7LoadSay().then(j=>{if(K7CUR!==u)return;NAR.cues=j[u.v]||[];narSeek(NAR.titled?Math.max(v.currentTime,1):v.currentTime);NAR.titled=false;});
+  const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
 }
+/* ===== 動画の こえ（端末の 読み上げ）。字幕の ときに 読み、読みおわる まえに つぎの ときに なったら 動画を とめて まつ ===== */
+const K7V_KEY='sansu8.k7voice';   // '0' で こえ なし
+let k7Voice=true;try{if(localStorage.getItem(K7V_KEY)==='0')k7Voice=false;}catch(e){}
+const TTS=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+let K7SAY=null;   // {動画id:[[びょう,よみ],...]}（videos/k7-say.json。video-src/say.js から つくる）
+function k7LoadSay(){
+  if(K7SAY)return Promise.resolve(K7SAY);
+  return fetch('videos/k7-say.json?v='+encodeURIComponent(APP_VER)).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{
+    const o={};if(j&&typeof j==='object')Object.keys(j).forEach(k=>{if(Array.isArray(j[k]))o[k]=j[k].filter(c=>Array.isArray(c)&&Number.isFinite(c[0])&&typeof c[1]==='string'&&c[1]).sort((a,b)=>a[0]-b[0]);});
+    K7SAY=o;return o;});
+}
+/* 声の えらびかた（asobi・eigo と おなじ）：iPad では 一覧に 機械的な 声しか 出ないことが あるので、自然な 声の 名前が あるときだけ えらび、ほかは 言語だけ つたえて 端末の 標準の 声で 読む */
+const T_APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const T_ROBOT=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|eloquence|novelty|espeak/i;
+const T_NICE=/Kyoko|O-?ren|Hattori|Otoya|Sakura|Google 日本語|Nanami|Haruka|Ayumi|Keita|Aoi|Mayu|Naoki|Shiori/i;
+let jaNeedList=false;
+function jaVoice(){
+  let vs=[];try{vs=speechSynthesis.getVoices()||[];}catch(e){}
+  const same=vs.filter(v=>/^ja/i.test(v.lang)),ok=same.filter(v=>!T_ROBOT.test(v.name+' '+(v.voiceURI||'')));
+  const rank=v=>{const id=v.name+' '+(v.voiceURI||'');let n=0;if(/premium|プレミアム/i.test(id))n+=40;else if(/enhanced|拡張/i.test(id))n+=30;if(T_NICE.test(v.name))n+=10;return n;};
+  ok.sort((a,b)=>rank(b)-rank(a));
+  if(ok.length&&rank(ok[0])>=10)return {v:ok[0]};
+  if(T_APPLE&&!jaNeedList)return {v:null,watch:true};
+  if(vs.length&&!same.length)return T_APPLE?{v:null}:{skip:true};
+  return {v:ok[0]||same[0]||null};
+}
+const NAR={cues:[],i:0,speaking:false,waiting:false,gen:0,timer:0,raf:0,u:null,titled:false};
+const narOn=()=>TTS&&k7Voice;
+function narStop(resume){   // resume：こえを まって 止めていた 動画を うごかす（こえを なしに した とき）
+  NAR.gen++;NAR.speaking=false;clearTimeout(NAR.timer);
+  if(NAR.raf){cancelAnimationFrame(NAR.raf);NAR.raf=0;}
+  try{if(TTS)speechSynthesis.cancel();}catch(e){}
+  const w=NAR.waiting;NAR.waiting=false;
+  if(w&&resume&&!$('#k7video').hidden){const p=$('#k7v').play();if(p&&p.catch)p.catch(()=>{});}
+}
+function narSeek(t){const i=NAR.cues.findIndex(c=>c[0]>=t-0.3);NAR.i=i<0?NAR.cues.length:i;}
+function narSay(text){
+  if(!TTS)return;
+  const c=jaVoice();if(c.skip)return;
+  const my=++NAR.gen;NAR.speaking=true;
+  let began=false,retried=false;
+  const fin=()=>{if(my!==NAR.gen)return;NAR.gen++;NAR.speaking=false;clearTimeout(NAR.timer);narResume();};
+  const go=voice=>{
+    const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.95;u.pitch=1;if(voice)u.voice=voice;
+    u.onstart=()=>{began=true;};
+    u.onend=()=>{
+      if(my!==NAR.gen)return;
+      /* 言語だけでは 読めなかった 端末：一覧の 声で 読みなおす */
+      if(!began&&c.watch&&!retried){retried=true;jaNeedList=true;go(jaVoice().v);return;}
+      fin();
+    };
+    u.onerror=e=>{const k=e&&e.error;if(k==='interrupted'||k==='canceled')return;fin();};
+    NAR.u=u;
+    try{speechSynthesis.speak(u);}catch(e){fin();}
+  };
+  clearTimeout(NAR.timer);NAR.timer=setTimeout(fin,3000+text.length*280);   // 終わりの しらせが 来ないときの ため
+  let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
+  if(busy){try{speechSynthesis.cancel();}catch(e){}setTimeout(()=>{if(my===NAR.gen)go(c.v);},90);}
+  else go(c.v);
+}
+function narResume(){
+  if(!NAR.waiting)return;
+  NAR.waiting=false;
+  const v=$('#k7v');if($('#k7video').hidden)return;
+  const p=v.play();if(p&&p.catch)p.catch(()=>{});
+}
+function narCheck(){
+  const v=$('#k7v');
+  if(!narOn()||$('#k7video').hidden||v.paused||v.seeking||NAR.waiting)return;   // すすめている とちゅう（seeking）は 読まない
+  let c=NAR.cues[NAR.i];if(!c)return;
+  const t=v.currentTime;
+  if(t-c[0]>1){narSeek(t);c=NAR.cues[NAR.i];if(!c)return;}   // 時間が とんだ（すすめた）ときは、その あとの こえから
+  if(NAR.speaking){if(t>=c[0]-0.2){NAR.waiting=true;try{v.pause();}catch(e){}}return;}   // まだ 読んでいる → つぎの 字幕の 手前で まつ
+  if(t>=c[0]-0.05){NAR.i++;narSay(c[1]);}
+}
+function narTick(){NAR.raf=0;const v=$('#k7v');narCheck();if(!v.paused&&!$('#k7video').hidden&&narOn())NAR.raf=requestAnimationFrame(narTick);}
+function narPlayBtn(){
+  const b=$('#k7vVoice');b.hidden=!TTS;b.setAttribute('aria-pressed',k7Voice?'true':'false');b.textContent=k7Voice?'こえ：あり':'こえ：なし';
+}
+$('#k7v').addEventListener('play',()=>{
+  const v=$('#k7v');
+  if(v.currentTime<0.2&&NAR.i>0&&!NAR.speaking)narSeek(0);
+  if(narOn()&&!NAR.raf)NAR.raf=requestAnimationFrame(narTick);
+});
+$('#k7v').addEventListener('pause',()=>{
+  const v=$('#k7v');
+  if(NAR.waiting||v.ended||(v.duration&&v.currentTime>=v.duration-0.05))return;   // こえを まって とめた／さいごまで 見た → 読んでいる 文は そのまま
+  if(NAR.speaking){NAR.gen++;NAR.speaking=false;clearTimeout(NAR.timer);try{speechSynthesis.cancel();}catch(e){}NAR.i=Math.max(0,NAR.i-1);}   // とちゅうで 止めたら、つづきから 見る ときに その 文を もう1回
+});
+$('#k7v').addEventListener('seeking',()=>{NAR.gen++;NAR.speaking=false;NAR.waiting=false;clearTimeout(NAR.timer);try{if(TTS)speechSynthesis.cancel();}catch(e){}});
+$('#k7v').addEventListener('seeked',()=>{narSeek($('#k7v').currentTime);});
+$('#k7v').addEventListener('timeupdate',narCheck);
+$('#k7vVoice').addEventListener('click',()=>{
+  k7Voice=!k7Voice;try{localStorage.setItem(K7V_KEY,k7Voice?'1':'0');}catch(e){}
+  narPlayBtn();
+  if(!k7Voice)narStop(true);
+  else{const v=$('#k7v');narSeek(v.currentTime);if(!v.paused&&!NAR.raf)NAR.raf=requestAnimationFrame(narTick);}
+});
+narPlayBtn();
 function k7Seen(){
   if(!K7CUR||K7S.v[K7CUR.id]===today())return;
   K7S.v[K7CUR.id]=today();k7Save();
 }
 $('#k7v').addEventListener('timeupdate',()=>{const v=$('#k7v');if(v.duration&&v.currentTime>v.duration-2)k7Seen();});
 $('#k7v').addEventListener('ended',()=>{k7Seen();const g=$('#k7vGo');g.classList.add('go');g.textContent='みおわったね！ もんだいを とこう（5もん）';});
-$('#k7vGo').addEventListener('click',()=>{if(K7CUR)start(K7CUR.id);});
-$('#k7vBack').addEventListener('click',k7Menu);
+$('#k7vGo').addEventListener('click',()=>{narStop();if(K7CUR)start(K7CUR.id);});
+$('#k7vBack').addEventListener('click',()=>{narStop();k7Menu();});
 $('#k7Back').addEventListener('click',()=>show('home'));
 $('#k7Btn').addEventListener('click',k7Menu);
 $('#k7Mix').addEventListener('click',()=>start('kyu7'));
@@ -4447,7 +4557,7 @@ if(STANDALONE&&/^https?:$/.test(location.protocol)){
   window.addEventListener('pageshow',e=>{if(e.persisted){UPD.visibleAt=Date.now();updCheck();}});
 }
 
-window.__QZ={Town:{T:TW,MATS,MAT,KINDS,TCOST,COMBOS,CB,cReady,cBuild,cHas,cSVG,pickMat,give:tGive,build:tBuild,ready:tReady,next:tNext,has:tHas,count:tCount,top:tTop,built:tBuilt,save:tSave,svg:bSVG,icon:mIcon,home:townHome,open:openTown,get S(){return S;}},CATS,buildRound,makeOne,mk,dec,mixed,improper,hissanOps,plain,K7:{GENS:K7GENS,U:K7U,menu:k7Menu,play:k7Play,get S(){return K7S;},gensFor:k7GensFor,get mix(){return mix7On;},set mix(v){mix7On=!!v;}},buildExam,buildMorning,openRecords,specOf,checkTyped,typedText,setMode(m){answerMode=m;},setLevel(l){LV=l;},get pend(){return pending;},setDB(x){DBX=x;DBstate=x?'ok':'off';},localDB,UPD,updCheck,get APP_VER(){return APP_VER;}};
+window.__QZ={Town:{T:TW,MATS,MAT,KINDS,TCOST,COMBOS,CB,cReady,cBuild,cHas,cSVG,pickMat,give:tGive,build:tBuild,ready:tReady,next:tNext,has:tHas,count:tCount,top:tTop,built:tBuilt,save:tSave,svg:bSVG,icon:mIcon,home:townHome,open:openTown,get S(){return S;}},CATS,buildRound,makeOne,mk,dec,mixed,improper,hissanOps,plain,K7:{GENS:K7GENS,U:K7U,menu:k7Menu,play:k7Play,NAR,get S(){return K7S;},get voice(){return k7Voice;},gensFor:k7GensFor,get mix(){return mix7On;},set mix(v){mix7On=!!v;}},buildExam,buildMorning,openRecords,specOf,checkTyped,typedText,setMode(m){answerMode=m;},setLevel(l){LV=l;},get pend(){return pending;},setDB(x){DBX=x;DBstate=x?'ok':'off';},localDB,UPD,updCheck,get APP_VER(){return APP_VER;}};
 })();
 </script>
 </body>

@@ -116,9 +116,38 @@ function setHeader(v, show) {
   const hd = document.getElementById('hd');
   hd.innerHTML = show ? `<span class="bd">7きゅう ${v.no}</span><span>${R(v.title)}</span>` : '';
 }
-/* vi 本め・si シーンめ の t びょう。絵が まえと おなじなら same:true */
-function frame(vi, si, t) {
-  const v = VIDEOS[vi], sc = v.scenes[si];
+/* ---- こえに あわせた 間（ま） ----
+   アプリは iPad の 読み上げで say.js の よみを 字幕の ときに 読む。読みおわる まえに つぎの 字幕に ならないように、
+   こえが 字幕の あいだに おさまらない ところは、つぎの 字幕の 0.25びょう まえの 絵を そのまま のばす（holds）。
+   シーンの d と、draw(t)・cap・say の とき は、のばす まえの とき で 書く。 */
+function sayDur(s) { const k = (s.match(/[ぁ-んァ-ヶー]/g) || []).length, p = (s.match(/[、。！？]/g) || []).length; return k * 0.14 + p * 0.3 + 0.3; }   // こえの 長さの めやす（びょう）
+const SAY_NEED = s => sayDur(s) * 1.1 + 0.3;
+function buildHolds() {
+  for (const v of VIDEOS) {
+    const say = (typeof SAY !== 'undefined' && SAY[v.id]) || [];
+    v.scenes.forEach(sc => { sc.holds = []; });
+    const starts = []; v.scenes.reduce((a, sc, i) => (starts[i] = a, a + sc.d), 0);
+    const total = v.scenes.reduce((a, sc) => a + sc.d, 0);
+    const abs = say.map(([si, t, s]) => ({ si, t, s, a: starts[si] + t })).sort((x, y) => x.a - y.a);
+    abs.forEach((c, i) => {
+      const nxt = i + 1 < abs.length ? abs[i + 1].a : total, need = SAY_NEED(c.s), avail = nxt - c.a;
+      if (need <= avail) return;
+      let at = nxt - 0.25;
+      let si = v.scenes.length - 1; for (let k = 0; k < v.scenes.length; k++) if (at < starts[k] + v.scenes[k].d) { si = k; break; }
+      /* つぎの シーンの はじめ（まだ 絵が あらわれて いる とちゅう）に なるときは、まえの シーンの さいごの 絵で のばす */
+      if (si > c.si && at - starts[si] < 0.8) { si = si - 1; at = starts[si] + v.scenes[si].d - 0.05; }
+      v.scenes[si].holds.push([at - starts[si], Math.round((need - avail) * 30) / 30]);
+    });
+    v.scenes.forEach(sc => { sc.holds.sort((a, b) => a[0] - b[0]); sc.D = sc.d + sc.holds.reduce((a, h) => a + h[1], 0); });
+  }
+}
+const warp = (sc, tau) => { let t = tau; for (const [at, h] of sc.holds || []) { if (t <= at) return t; if (t < at + h) return at; t -= h; } return t; };   // のばした とき → もとの とき
+const unwarp = (sc, t) => { let tau = t; for (const [at, h] of sc.holds || []) if (t > at) tau += h; return tau; };              // もとの とき → のばした とき
+
+/* vi 本め・si シーンめ の t びょう（のばした あとの とき）。絵が まえと おなじなら same:true */
+function frameO(vi, si, t) { return frame(vi, si, unwarp(VIDEOS[vi].scenes[si], t)); }   // もとの とき で 描く（たしかめ用）
+function frame(vi, si, tau) {
+  const v = VIDEOS[vi], sc = v.scenes[si], t = warp(sc, tau);
   const svg = sc.draw(t) || '';
   let cap = '', cop = 1;
   if (sc.cap && sc.cap.length) {
@@ -136,4 +165,8 @@ function frame(vi, si, t) {
   CUR.sig = sig;
   return { same: false };
 }
-function info() { return VIDEOS.map(v => ({ id: v.id, no: v.no, title: v.title, thumb: v.thumb || [0, 2.6], scenes: v.scenes.map(s => s.d) })); }
+function info() {
+  buildHolds();
+  return VIDEOS.map(v => ({ id: v.id, no: v.no, title: v.title, thumb: v.thumb || [0, 2.6], scenes: v.scenes.map(s => s.D), holds: v.scenes.map(s => s.holds),
+    say: ((typeof SAY !== 'undefined' && SAY[v.id]) || []).map(([si, t, s]) => [si, Math.round(unwarp(v.scenes[si], t) * 1000) / 1000, s]) }));
+}

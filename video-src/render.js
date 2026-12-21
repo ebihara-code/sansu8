@@ -5,6 +5,7 @@
 //   node video-src/render.js k7-1 --scene 3   → その どうがの 3シーンめだけ 写しなおして つなぎなおす
 //   node video-src/render.js k7-1 --stills 2:1.5,2:6 [--out dir]   → シーン2の 1.5びょう・6びょうの 絵を JPEG で
 //   node video-src/render.js --thumbs          → メニューの 小さな 絵（videos/k7-*-s.jpg）だけ つくりなおす
+//   node video-src/render.js --say             → こえの よみ（say.js）を videos/k7-say.json に 書きだす（動画は 写さない）
 // いる もの：playwright（/opt/npm-tools/node_modules/playwright）、google-chrome、ffmpeg。Noto Sans CJK JP の フォント。
 const PW = process.env.PW || '/opt/npm-tools/node_modules/playwright';
 const { chromium } = require(PW);
@@ -46,7 +47,7 @@ const write = (st, buf) => new Promise(r => { if (st.write(buf)) r(); else st.on
       const vi = vids.indexOf(v);
       for (const st of stills.split(',')) {
         const [si, t] = st.split(':').map(Number);
-        await p.evaluate(([vi, si, t]) => { CUR.sig = ''; frame(vi, si, t); }, [vi, si, t]);
+        await p.evaluate(([vi, si, t]) => { CUR.sig = ''; frameO(vi, si, t); }, [vi, si, t]);   // もとの とき（のばす まえ）で
         fs.writeFileSync(path.join(dir, `${v.id}_s${si}_${t}.jpg`), await shot());
       }
     }
@@ -57,10 +58,26 @@ const write = (st, buf) => new Promise(r => { if (st.write(buf)) r(); else st.on
   /* メニューの 小さな 絵（videos/k7-N-s.jpg、336×189）。どうがの とちゅうの 1コマ（VIDEOS の thumb） */
   async function thumb(v) {
     const vi = vids.indexOf(v), tmp = path.join(WORK, `${v.id}_thumb.jpg`);
-    await p.evaluate(([vi, si, t]) => { CUR.sig = ''; frame(vi, si, t); }, [vi, v.thumb[0], v.thumb[1]]);
+    await p.evaluate(([vi, si, t]) => { CUR.sig = ''; frameO(vi, si, t); }, [vi, v.thumb[0], v.thumb[1]]);
     fs.writeFileSync(tmp, await shot());
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', 'scale=336:189:flags=lanczos', '-q:v', '4', path.join(OUT, `${v.id}-s.jpg`)]);
   }
+  /* こえ：シーンごとの とき を 動画の はじめからの とき に して 書きだす */
+  function writeSay() {
+    const out = {};
+    for (const v of vids) {
+      const starts = []; v.scenes.reduce((a, d, i) => (starts[i] = a, a + d), 0);
+      const total = v.scenes.reduce((a, d) => a + d, 0);
+      out[v.id] = v.say.map(([si, t, s]) => {
+        if (!(si >= 0 && si < v.scenes.length) || !(t >= 0 && t < v.scenes[si])) throw new Error(`${v.id} の こえの とき が おかしい：${si} ${t}`);
+        return [Math.round((starts[si] + t) * 100) / 100, s];
+      }).sort((a, b) => a[0] - b[0]);
+      if (out[v.id].some(c => c[0] >= total)) throw new Error(v.id + ' の こえが 動画より あと');
+    }
+    fs.writeFileSync(path.join(OUT, 'k7-say.json'), JSON.stringify(out, null, 0).replace(/\],\[/g, '],\n[') + '\n');
+    return out;
+  }
+  if (argv.includes('--say')) { const o = writeSay(); console.log('こえ：', Object.entries(o).map(([k, v]) => k + ' ' + v.length).join('、')); await b.close(); return; }
   if (argv.includes('--thumbs')) { for (const v of pick) await thumb(v); console.log('小さな 絵を つくった：', pick.map(v => v.id).join(' ')); await b.close(); return; }
   const only = opt('--scene') !== null ? +opt('--scene') : null;
   for (const v of pick) {
@@ -87,12 +104,13 @@ const write = (st, buf) => new Promise(r => { if (st.write(buf)) r(); else st.on
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', tmp]);
     fs.renameSync(tmp, out);
     // ポスター（タイトルが ぜんぶ 出た ところ）
-    await p.evaluate(([vi]) => { CUR.sig = ''; frame(vi, 0, 2.6); }, [vi]);
+    await p.evaluate(([vi]) => { CUR.sig = ''; frameO(vi, 0, 2.6); }, [vi]);
     fs.writeFileSync(path.join(OUT, `${v.id}.jpg`), await p.screenshot({ type: 'jpeg', quality: 80, clip: { x: 0, y: 0, width: 1280, height: 720 } }));
     await thumb(v);
     const dur = v.scenes.reduce((a, d) => a + d, 0), mb = fs.statSync(out).size / 1e6;
     console.log(`${v.id}：${dur.toFixed(1)}びょう、${total}コマ（写した ${shots}）、${mb.toFixed(2)}MB、${((Date.now() - t0) / 1000).toFixed(0)}びょう かかった`);
   }
+  writeSay();
   if (errs.length) console.log('ページの エラー：', errs.join(' | '));
   await b.close();
 })();
