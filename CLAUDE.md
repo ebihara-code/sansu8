@@ -91,7 +91,15 @@ yarukoto の asobi・eigo のシール（チェックリストのカード）と
 - 写すとき：`node video-src/render.js`（全部）、`node video-src/render.js k7-3`（1本）、`node video-src/render.js k7-3 --scene 2`（そのシーンだけ写しなおしてつなぎなおす。ほかのシーンは `.check/vwork/` に残っているものを使う）、`--stills 2:1.5,2:6`（確かめ用の静止画）、`--thumbs`（小さな絵だけ）。playwright（`/opt/npm-tools/node_modules/playwright`、ちがう場所なら環境変数 PW）・google-chrome・ffmpeg・Noto Sans CJK JP が要る。1本30〜40秒で写せる。
 - 直したら、先に `--stills` で動きのいちばん多いところを見てから、全部を写す。字幕は1行（24字くらいまで）に収める。
 
+## 利用記録
+
+アプリを使った日時と時間を、Googleスプレッドシートに送るしくみ（yarukoto リポジトリの `kiroku/`。設定のページ：https://ebihara-code.github.io/yarukoto/kiroku/）。
+
+- 自動切りかえの前にある「利用記録（」の部分で、送り先を設定した端末（localStorage の `kiroku:url`）だけ `/yarukoto/kiroku/kiroku.js` を読みこむ。送り先のURLはリポジトリに書かない。
+- `window.KIROKU_HOOK.skip()` は「きろく」の画面（`#records`）を開いているあいだ true（おうちの人が見ている時間は数えない）。画面のidを変えるときは一緒に直す。
+- 数えかたや送りかたを直すときは、yarukoto の `kiroku/CLAUDE.md` を見る。
+
 ## 気をつけること
 
-- `STANDALONE`（Claudeの外で開いたとき）の分岐、`localDB()`、新しい版への自動切りかえの部分は消さない。
+- `STANDALONE`（Claudeの外で開いたとき）の分岐、`localDB()`、新しい版への自動切りかえ、利用記録の読みこみの部分は消さない。
 - Claudeのアーティファクト版とは別に育っていく。アーティファクトを直しても、ここには反映されない。

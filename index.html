@@ -773,7 +773,7 @@ button.slot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color
 <script>
 (function(){
 'use strict';
-const APP_VER = '20261221-67ed2e';
+const APP_VER = '20261221-ba0dd5';
 /* Claudeの外（GitHub Pages など）で ひらいたとき：記録は この端末の中に保存する */
 const STANDALONE = !window.claude && window.top === window;
 const LV_KEY='sansu8.level';
@@ -4408,6 +4408,10 @@ if(STANDALONE){
   const w=$('#recWhere');if(w)w.textContent='記録は この端末の中に保存されます。ほかの端末やClaudeからは見られません。';
   const v=$('#verNote');if(v){v.textContent='このアプリの版：'+APP_VER+'（新しい版は、はじめの画面で使っていないときに自動で切りかわります）';v.hidden=false;}
 }
+
+/* ===== 利用記録（yarukoto/kiroku/ で送り先を設定した端末だけ。くわしくは yarukoto の kiroku/CLAUDE.md） ===== */
+window.KIROKU_HOOK={skip:()=>!$('#records').hidden};
+if(STANDALONE){try{if(localStorage.getItem('kiroku:url')){const ks=document.createElement('script');ks.src='/yarukoto/kiroku/kiroku.js';ks.async=true;ks.dataset.app='sansu8';document.head.appendChild(ks);}}catch(e){}}
 
 /* ===== 新しい版への自動切りかえ（GitHub Pages で使うとき） ===== */
 const UPD={want:null,lastInput:0,visibleAt:Date.now(),checking:false};
