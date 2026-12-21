@@ -213,27 +213,49 @@ ok(html.includes("const MIX7_KEY='sansu8.mix7';") && html.includes('id="optMix7"
 console.log('[分野と どうが]');
 ok(P.K7U.map(u => u.id).join() === 'k7u1,k7u2,k7u3,k7u4,k7u5,k7u6,k7u7' && P.K7U.every((u, i) => u.v === 'k7-' + (i + 1)), '分野は 7つ（k7u1〜k7u7、どうがは k7-1〜k7-7）');
 {
-  const vdir = require('path').join(require('path').dirname(require('path').resolve(process.argv[2] || 'index.html')), 'videos');
-  const miss = P.K7U.flatMap(u => [u.v + '.mp4', u.v + '.jpg', u.v + '-s.jpg']).concat(['k7-say.json']).filter(f => !fs.existsSync(require('path').join(vdir, f)));
-  ok(!miss.length, 'どうが・ポスター・小さな 絵・こえの よみの ファイルが ある' + (miss.length ? '：たりない ' + miss.join(' ') : ''));
-  /* こえ（k7-say.json）：かなだけ・じゅんばん・動画の 長さの なか・こえが つぎの 字幕までに おさまる（video-src/lib.js の SAY_NEED と おなじ めやす） */
+  const path = require('path'), root = path.dirname(path.resolve(process.argv[2] || 'index.html')), vdir = path.join(root, 'videos'), src = path.join(root, 'video-src');
+  const miss = P.K7U.flatMap(u => [u.v + '.mp4', u.v + '.jpg', u.v + '-s.jpg']).filter(f => !fs.existsSync(path.join(vdir, f)));
+  ok(!miss.length, 'どうが・ポスター・小さな 絵の ファイルが ある' + (miss.length ? '：たりない ' + miss.join(' ') : ''));
+  /* mp4 の 中の トラック（絵 vide・音 soun）と 長さ */
+  const tracks = f => {
+    const b = fs.readFileSync(f), out = [];
+    const walk = (s, e, t) => {
+      for (let o = s; o + 8 <= e;) {
+        let n = b.readUInt32BE(o), h = 8; const k = b.toString('latin1', o + 4, o + 8);
+        if (n === 1) { n = Number(b.readBigUInt64BE(o + 8)); h = 16; } if (n === 0) n = e - o; if (n < 8) break;
+        if (k === 'trak') { const x = {}; walk(o + h, o + n, x); out.push(x); }
+        else if (k === 'moov' || k === 'mdia') walk(o + h, o + n, t);
+        else if (t && k === 'hdlr') t.kind = b.toString('latin1', o + h + 8, o + h + 12);
+        else if (t && k === 'mdhd') { const v = b[o + h]; t.sec = v === 1 ? Number(b.readBigUInt64BE(o + h + 24)) / b.readUInt32BE(o + h + 20) : b.readUInt32BE(o + h + 16) / b.readUInt32BE(o + h + 12); }
+        o += n;
+      }
+    };
+    walk(0, b.length, null); return out;
+  };
+  /* こえ：台本（say.js）・こえの 長さ（koe.js）と 動画が あっているか。どうがを 写す しくみ（lib.js）を そのまま よんで、のばした あとの ときを 出す */
   if (!miss.length) {
-    const say = JSON.parse(fs.readFileSync(require('path').join(vdir, 'k7-say.json'), 'utf8'));
-    const mp4dur = f => { const b = fs.readFileSync(f), i = b.indexOf('mvhd'), v = b[i + 4]; return v === 1 ? Number(b.readBigUInt64BE(i + 28)) / b.readUInt32BE(i + 24) : b.readUInt32BE(i + 20) / b.readUInt32BE(i + 16); };
-    const need = s => { const k = (s.match(/[ぁ-んァ-ヶー]/g) || []).length, p = (s.match(/[、。！？]/g) || []).length; return (k * 0.14 + p * 0.3 + 0.3) * 1.1 + 0.3; };
+    const V = new Function(['lib.js', ...P.K7U.map((_, i) => `v${i + 1}.js`), 'say.js', 'koe.js'].map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n') + '\nreturn {vids:info(),VIDEOS,SAY,KOE};')();
     for (const u of P.K7U) {
-      const cs = say[u.v] || [], dur = mp4dur(require('path').join(vdir, u.v + '.mp4')), probs = [];
-      if (cs.length < 10) probs.push('こえが すくない');
+      const vi = V.vids.findIndex(v => v.id === u.v), v = V.vids[vi], probs = [], tr = tracks(path.join(vdir, u.v + '.mp4'));
+      const starts = []; v.scenes.reduce((a, d, i) => (starts[i] = a, a + d), 0);
+      const total = v.scenes.reduce((a, d) => a + d, 0), vt = tr.filter(t => t.kind === 'vide'), at = tr.filter(t => t.kind === 'soun');
+      if (vt.length !== 1 || at.length !== 1) probs.push(`絵 ${vt.length}・音 ${at.length} トラック`);
+      else {
+        if (Math.abs(vt[0].sec - total) > 0.15) probs.push(`動画の 長さが 台本と ちがう（${vt[0].sec.toFixed(2)}／${total.toFixed(2)}。render.js を うごかす）`);
+        if (Math.abs(at[0].sec - vt[0].sec) > 0.15) probs.push(`音の 長さ ${at[0].sec.toFixed(2)}`);
+      }
+      const cs = v.say.map(([si, t, len]) => ({ a: starts[si] + t, len }));
+      if (cs.length < 10 || cs.some(c => !(c.len > 0.3))) probs.push('こえが たりない');
       cs.forEach((c, i) => {
-        if (!Array.isArray(c) || typeof c[0] !== 'number' || typeof c[1] !== 'string') { probs.push('かたち'); return; }
-        if (/[^ぁ-んァ-ヶー、。！？ ]/.test(c[1])) probs.push(`かな いがいの 字「${c[1]}」`);
-        if (i && c[0] <= cs[i - 1][0]) probs.push('じゅんばん');
-        const nxt = i + 1 < cs.length ? cs[i + 1][0] : dur;
-        if (c[0] >= dur) probs.push('動画より あと');
-        if (nxt - c[0] < need(c[1]) - 0.06) probs.push(`#${i} こえが おさまらない（${(nxt - c[0]).toFixed(2)} < ${need(c[1]).toFixed(2)}）`);
+        const nxt = i + 1 < cs.length ? cs[i + 1].a : total;
+        if (nxt - c.a < c.len + 0.35) probs.push(`#${i + 1} こえが おさまらない（${(nxt - c.a).toFixed(2)} < ${c.len}）`);
       });
-      ok(!probs.length, `${u.v}：こえ ${cs.length}こ、動画 ${dur.toFixed(1)}びょう` + (probs.length ? '：' + [...new Set(probs)].slice(0, 4).join(' / ') : ''));
+      const last = V.VIDEOS[vi].scenes[V.VIDEOS[vi].scenes.length - 1].draw(2);
+      if (!last.includes('tohoku-f01') || !last.includes('CC BY 4.0')) probs.push('さいごの 画面に こえの 出典が ない');
+      ok(!probs.length, `${u.v}：こえ ${cs.length}こ（動画の 中）、${total.toFixed(1)}びょう` + (probs.length ? '：' + [...new Set(probs)].slice(0, 4).join(' / ') : ''));
     }
+    ok(html.includes('HTS voice tohoku-f01') && html.includes('creativecommons.org/licenses/by/4.0'), '「おうちの方へ」に こえの 出典（CC BY 4.0）が ある');
+    ok(!/speechSynthesis/.test(html) && html.includes('v.muted=!k7Voice;'), 'こえは 動画の 音だけ（端末の 読み上げは つかわない）。「こえ：なし」は 動画の 音を けす');
   }
   const want = { k7u1: { k7decmul: 1, 'k7decword:mul': 1, 'k7decword:price': 1 }, k7u2: { k7decdiv: 1, 'k7decword:div': 1 }, k7u3: { k7area: 1 }, k7u4: { k7vol: 1 }, k7u5: { k7angle: 1 }, k7u6: { k7avg: 1 }, k7u7: { k7mult: 1 } };
   for (const lv of ['normal', 'hard']) {

@@ -101,11 +101,14 @@ function titleScene(no, title, sub, d = 3.2) {
     }
   };
 }
-function endScene(text = 'もんだいを といて みよう！', d = 3) {
+/* おわりの シーン。下の 小さな 字は こえの 出典（CC BY 4.0 の きまりで いる。消さない） */
+const CREDIT = 'こえ：HTS voice tohoku-f01　© 2015 東北大学 伊藤・能勢研究室（CC BY 4.0）';
+function endScene(text = 'もんだいを といて みよう！', d = 4) {
   return {
     d, cap: [], draw: t => {
       const u = op(t, 0.1, 0.5);
-      return box(300, 230, 680, 200, { fill: C.purS, st: C.pur, sw: 5, r: 34, op: u }) + T(640, 330, text, { size: 52, c: C.pur, op: u, sc: pulse(t, 0.7, 0.8), w: 660 });
+      return box(300, 230, 680, 200, { fill: C.purS, st: C.pur, sw: 5, r: 34, op: u }) + T(640, 330, text, { size: 52, c: C.pur, op: u, sc: pulse(t, 0.7, 0.8), w: 660 })
+        + T(640, 662, CREDIT, { size: 22, c: C.muted, op: u, w: 1200, fw: 500 });
     }
   };
 }
@@ -117,26 +120,26 @@ function setHeader(v, show) {
   hd.innerHTML = show ? `<span class="bd">7きゅう ${v.no}</span><span>${R(v.title)}</span>` : '';
 }
 /* ---- こえに あわせた 間（ま） ----
-   アプリは iPad の 読み上げで say.js の よみを 字幕の ときに 読む。読みおわる まえに つぎの 字幕に ならないように、
+   動画には koe.py が つくった こえが 入る。こえが おわる まえに つぎの 字幕に ならないように、
    こえが 字幕の あいだに おさまらない ところは、つぎの 字幕の 0.25びょう まえの 絵を そのまま のばす（holds）。
-   シーンの d と、draw(t)・cap・say の とき は、のばす まえの とき で 書く。 */
-function sayDur(s) { const k = (s.match(/[ぁ-んァ-ヶー]/g) || []).length, p = (s.match(/[、。！？]/g) || []).length; return k * 0.14 + p * 0.3 + 0.3; }   // こえの 長さの めやす（びょう）
-const SAY_NEED = s => sayDur(s) * 1.1 + 0.3;
+   こえの 長さは koe.js（KOE。koe.py が 書きだす）。シーンの d と、draw(t)・cap・say の とき は、のばす まえの とき で 書く。 */
+const KOE_GAP = 0.4;   // こえが おわってから、つぎの 字幕・こえまで（びょう）
 function buildHolds() {
   for (const v of VIDEOS) {
-    const say = (typeof SAY !== 'undefined' && SAY[v.id]) || [];
+    const say = SAY[v.id], koe = KOE[v.id];
+    if (!say || !koe || say.length !== koe.length) throw new Error(v.id + ' の こえの 数が 台本と ちがう（koe.py を うごかす）');
     v.scenes.forEach(sc => { sc.holds = []; });
     const starts = []; v.scenes.reduce((a, sc, i) => (starts[i] = a, a + sc.d), 0);
     const total = v.scenes.reduce((a, sc) => a + sc.d, 0);
-    const abs = say.map(([si, t, s]) => ({ si, t, s, a: starts[si] + t })).sort((x, y) => x.a - y.a);
+    const abs = say.map(([si, t], i) => ({ si, t, len: koe[i], a: starts[si] + t })).sort((x, y) => x.a - y.a);
     abs.forEach((c, i) => {
-      const nxt = i + 1 < abs.length ? abs[i + 1].a : total, need = SAY_NEED(c.s), avail = nxt - c.a;
+      const nxt = i + 1 < abs.length ? abs[i + 1].a : total, need = c.len + KOE_GAP, avail = nxt - c.a;
       if (need <= avail) return;
       let at = nxt - 0.25;
       let si = v.scenes.length - 1; for (let k = 0; k < v.scenes.length; k++) if (at < starts[k] + v.scenes[k].d) { si = k; break; }
       /* つぎの シーンの はじめ（まだ 絵が あらわれて いる とちゅう）に なるときは、まえの シーンの さいごの 絵で のばす */
       if (si > c.si && at - starts[si] < 0.8) { si = si - 1; at = starts[si] + v.scenes[si].d - 0.05; }
-      v.scenes[si].holds.push([at - starts[si], Math.round((need - avail) * 30) / 30]);
+      v.scenes[si].holds.push([at - starts[si], Math.ceil((need - avail) * 30) / 30]);
     });
     v.scenes.forEach(sc => { sc.holds.sort((a, b) => a[0] - b[0]); sc.D = sc.d + sc.holds.reduce((a, h) => a + h[1], 0); });
   }
@@ -168,5 +171,5 @@ function frame(vi, si, tau) {
 function info() {
   buildHolds();
   return VIDEOS.map(v => ({ id: v.id, no: v.no, title: v.title, thumb: v.thumb || [0, 2.6], scenes: v.scenes.map(s => s.D), holds: v.scenes.map(s => s.holds),
-    say: ((typeof SAY !== 'undefined' && SAY[v.id]) || []).map(([si, t, s]) => [si, Math.round(unwarp(v.scenes[si], t) * 1000) / 1000, s]) }));
+    say: SAY[v.id].map(([si, t], i) => [si, Math.round(unwarp(v.scenes[si], t) * 1000) / 1000, KOE[v.id][i]]) }));
 }
