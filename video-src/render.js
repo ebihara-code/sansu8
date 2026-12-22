@@ -82,7 +82,7 @@ const write = (st, buf) => new Promise(r => { if (st.write(buf)) r(); else st.on
     const wav = path.join(WORK, `${v.id}.wav`); fs.writeFileSync(wav, Buffer.concat([h, Buffer.from(buf.buffer, buf.byteOffset, by)]));
     const out = path.join(OUT, `${v.id}.mp4`), tmp = out.replace(/\.mp4$/, '.part.mp4');
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(WORK, `${v.id}_silent.mp4`), '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-ac', '1',
-      '-metadata', 'comment=Voice: HTS voice tohoku-f01 (c) 2015 Intelligent Communication Network (Ito-Nose) Laboratory, Tohoku University, CC BY 4.0', '-movflags', '+faststart', tmp]);
+      '-metadata', 'comment=VOICEVOX:No.7', '-movflags', '+faststart', tmp]);
     fs.renameSync(tmp, out);
   }
   if (argv.includes('--mux')) { for (const v of pick) mux(v); console.log('こえを 入れなおした：', pick.map(v => v.id).join(' ')); await b.close(); return; }

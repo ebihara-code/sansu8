@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""7きゅうの どうがの こえを つくる。say.js の 台本を Open JTalk で 読み、.check/koe/<動画>_<ばんごう>.wav と koe.js（こえの 長さ）を 書きだす。
+"""7きゅうの どうがの こえを つくる。say.js の 台本を VOICEVOX の「No.7（読み聞かせ）」で 読み、.check/koe/<動画>_<ばんごう>.wav と koe.js（こえの 長さ）を 書きだす。
 つかいかた：
-  python3 video-src/koe.py            … 点検して、ぜんぶの こえを つくる
-  python3 video-src/koe.py --check    … 読みと アクセントの 点検だけ
-いる もの：pyopenjtalk 0.4.1（pip。辞書は はじめて うごかすとき GitHub の r9y9/open_jtalk から 入る）、numpy、node、
-  東北大学の 声 tohoku-f01-happy.htsvoice（https://github.com/icn-lab/htsvoice-tohoku-f01 、CC BY 4.0）。
-  声の 場所は 環境変数 KOE_VOICE（はじめは /home/claude/koe/tohoku-f01-happy.htsvoice）。
-声の 設定は Σ の 動画（2026-12-03）と おなじ：happy、はやさ 0.90、高さは そのまま。"""
-import json, os, re, subprocess, sys, tempfile, wave
+  python3 video-src/koe.py            … 点検して、ぜんぶの こえを つくる（4分くらい）
+  python3 video-src/koe.py k7-3 …     … その 動画の こえだけ つくりなおす（ほかの 長さは koe.js に ある もの）
+  python3 video-src/koe.py --check    … 読みの 点検だけ（VOICEVOX は いらない）
+いる もの：numpy、node、pyopenjtalk 0.4.1（pip。文の 読みの 点検と 辞書に つかう）と、VOICEVOX の 3つ（どれも GitHub の VOICEVOX の Releases）：
+  ・voicevox_core 0.16.4 の Python wheel（pip で 入れる）
+  ・onnxruntime-builder の voicevox_onnxruntime-linux-x64-1.17.3.tgz → <KOE_VV>/ort/ に ひらく
+  ・voicevox_vvm の 6.vvm（No.7 の 声）→ <KOE_VV>/vvms/ に おく
+  <KOE_VV> は 環境変数 KOE_VV（はじめは /home/claude/vv）。
+出典：「VOICEVOX:No.7」を かならず 出す（lib.js の CREDIT と「おうちの方へ」）。No.7 は 個人の 非商用で つかえる。商用は No.7製作委員会に さきに 相談する（https://voiceseven.com/）。"""
+import io, json, os, re, subprocess, sys, tempfile, wave
 import numpy as np
 import pyopenjtalk
-from pyopenjtalk import HTSEngine
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '.check', 'koe')
-VOICE = os.environ.get('KOE_VOICE', '/home/claude/koe/tohoku-f01-happy.htsvoice')
-SPEED, HALF_TONE, SR = 0.90, 0.0, 48000
+VV = os.environ.get('KOE_VV', '/home/claude/vv')
+VVM, STYLE = '6.vvm', 31        # No.7「読み聞かせ」（29 ノーマル、30 アナウンス）
+SPEED, SR = 1.17, 48000         # はやさ：この 声は もとが ゆっくりなので すこし はやめる
 SENT_GAP = 0.32          # 文と 文の あいだ（びょう）
-TARGET_RMS = 10 ** (-17 / 20)   # 声が 出ている ところの 大きさ（7本とも およそ -19.5 LUFS モノラル＝両方の スピーカーで -16.5）
+LIST_PAUSE = 0.62        # 「3、6、9、12…」のように みじかい ことばを 3つ いじょう ならべる ところの「、」の 間（もとの なんばい）
+TARGET_RMS = 10 ** (-17 / 20)   # 声が 出ている ところの 大きさ（7本とも およそ -19.8 LUFS モノラル＝両方の スピーカーで -16.8）
 PEAK = 10 ** (-1.5 / 20)
 
 # 機械の 辞書に ない・読みまちがえる ことば
@@ -105,17 +109,48 @@ def build(text, sent):
         if n['string'] in ('。', '！', '？', '!', '?'): out.append(dict(n))
     return out
 
-def label_phrases(labels):
-    """できた 読み上げの 指示（ラベル）から、アクセント句の [モーラ数, 核] を 読みとる（たしかめ用）"""
-    seq, last = [], None
-    for L in labels:
-        f = re.search(r'/F:([0-9x]+)_([0-9x]+)#([0-9x]+)_[0-9x]+@([0-9x]+)_([0-9x]+)\|', L)
-        i = re.search(r'/I:([0-9x]+)-([0-9x]+)@([0-9x]+)', L)
-        ph = re.search(r'-(.+?)\+', L).group(1)
-        if ph in ('sil', 'pau'): last = None; continue
-        key = (f.group(1), f.group(2), f.group(4), i.group(3))
-        if key != last: seq.append((int(f.group(1)), int(f.group(2)), f.group(3))); last = key
-    return seq
+def kana(text, sent):
+    """1文 → VOICEVOX の かな記法（ショオス'ウノ/カケ'ザン）。「'」の まえで 声が 下がる。「_」は 息だけの 音（無声化）で、Open JTalk の しらべた とおりに つける"""
+    flags = []
+    for n in build(text, sent):
+        if n['mora_size'] and n['pos'] != '記号': flags += [m.endswith('’') for m in moras(n['pron'])]
+    out, sep, prev, i = '', '', None, 0
+    for it in sent['items']:
+        if it == '、': sep = '、'; continue
+        m, a = it; a = a or len(m); out += sep; sep = '/'
+        for j, x in enumerate(m):
+            x = x.rstrip('’').translate(str.maketrans('ヲヂヅ', 'オジズ'))
+            if x == 'ー': x = vow(prev)
+            out += ('_' if flags[i] else '') + x + ("'" if j + 1 == a else ''); prev = x; i += 1
+    return out + ('？' if sent['end'] == '？' else '')
+
+def list_pauses(sent):
+    """「、」の あとの 間を つめる アクセント句の ばんごう。5モーラまでの ことばが「、」で 3つ いじょう つづく ところ"""
+    seg, n, k = [], 0, 0          # [モーラ数, その さいごの 句の ばんごう]
+    for it in sent['items']:
+        if it == '、': seg.append((n, k - 1)); n = 0
+        else: n += len(it[0]); k += 1
+    seg.append((n, k - 1)); out, i = set(), 0
+    while i < len(seg):
+        j = i
+        while j < len(seg) and seg[j][0] <= 5: j += 1
+        if j - i >= 3: out |= {seg[x][1] for x in range(i, j - 1)}
+        i = max(j, i + 1)
+    return out
+
+def voicevox():
+    from voicevox_core.blocking import Onnxruntime, OpenJtalk, Synthesizer, VoiceModelFile
+    lib = os.path.join(VV, 'ort', 'voicevox_onnxruntime-linux-x64-1.17.3', 'lib', 'libvoicevox_onnxruntime.so.1.17.3')
+    d = pyopenjtalk.OPEN_JTALK_DICT_DIR
+    syn = Synthesizer(Onnxruntime.load_once(filename=lib), OpenJtalk(d.decode() if isinstance(d, bytes) else str(d)))
+    with VoiceModelFile.open(os.path.join(VV, 'vvms', VVM)) as m: syn.load_voice_model(m)
+    return syn
+
+_n = np.arange(-96, 97); _h = np.sinc(_n / 2 * 0.96) * 0.96 * np.kaiser(193, 9.0)
+def up2(x):
+    """24kHz → 48kHz（VOICEVOX の もとの 音は 24kHz）"""
+    y = np.zeros(len(x) * 2); y[::2] = x
+    return np.convolve(y, _h, 'same')
 
 def limiter(x):
     """とびだした ところだけ やわらかく おさえる（音われを ふせぐ）"""
@@ -146,28 +181,35 @@ def main():
                 try:
                     ts, ss = split_text(text), parse(acc)
                     if len(ts) != len(ss): raise ValueError(f'文の 数が ちがう：{text}')
-                    labs = []
+                    ks = []
                     for t, s in zip(ts, ss):
                         if (t[-1] if t[-1] in END else '') != s['end']: raise ValueError(f'文の おわりが ちがう：{t}')
-                        L = pyopenjtalk.make_label(build(t, s)); labs.append(L)
-                        a = [(x[0], x[1]) for x in label_phrases(L)]; b = [(len(x[0]), x[1] or len(x[0])) for x in s['items'] if x != '、']   # 平板は ラベルでは モーラ数と おなじ 数
-                        if a != b: raise ValueError(f'アクセントが 指示に のっていない：{t}\n   ラベル {a}\n   台本 {b}')
-                    plan[v].append(labs)
+                        ks.append((kana(t, s), [(len(x[0]), x[1] or len(x[0])) for x in s['items'] if x != '、'], list_pauses(s)))
+                    plan[v].append(ks)
                 except ValueError as e: errs.append(f'{v} {i + 1}：{e}')
         n = sum(len(c) for c in say.values())
         print(f'点検：{n}か所、もんだい {len(errs)}'); [print(' ', e) for e in errs]
         if errs: sys.exit(1)
         if '--check' in sys.argv: return
-        eng = HTSEngine(VOICE.encode()); assert eng.get_sampling_frequency() == SR
-        os.makedirs(OUT, exist_ok=True); dur = {}
+        syn = voicevox(); os.makedirs(OUT, exist_ok=True); dur = {}
+        pick = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if pick: dur = json.loads(subprocess.check_output(['node', '-e', f"process.stdout.write(JSON.stringify(require({json.dumps(os.path.join(HERE, 'koe.js'))})))"]))
         for v, cues in plan.items():
+            if pick and v not in pick: continue
             dur[v] = []
-            for i, labs in enumerate(cues):
+            for i, ks in enumerate(cues):
                 parts = []
-                for L in labs:
-                    eng.set_speed(SPEED); eng.add_half_tone(HALF_TONE)
-                    x = np.asarray(eng.synthesize(L), dtype=np.float64); eng.refresh()
-                    x = trim(x); fr = x[:len(x) // 480 * 480].reshape(-1, 480); r = np.sqrt((fr ** 2).mean(1))
+                for k, want, short in ks:
+                    q = syn.create_audio_query_from_kana(k, STYLE); q.speed_scale = SPEED
+                    got = [(len(a.moras), a.accent) for a in q.accent_phrases]
+                    if got != want: raise SystemExit(f'{v} {i + 1} アクセントが 台本と ちがう：{k}\n   VOICEVOX {got}\n   台本 {want}')
+                    for a in short:
+                        pm = q.accent_phrases[a].pause_mora
+                        if isinstance(pm, dict): pm['vowel_length'] *= LIST_PAUSE
+                        else: pm.vowel_length *= LIST_PAUSE
+                    w = wave.open(io.BytesIO(syn.synthesis(q, STYLE))); assert w.getframerate() == SR // 2 and w.getnchannels() == 1
+                    x = trim(up2(np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float64) / 32768))
+                    fr = x[:len(x) // 480 * 480].reshape(-1, 480); r = np.sqrt((fr ** 2).mean(1))
                     lv = np.sqrt((r[r > r.max() * 0.1] ** 2).mean()); x = x / lv * TARGET_RMS
                     if parts: parts.append(np.zeros(int(SENT_GAP * SR)))
                     parts.append(x)

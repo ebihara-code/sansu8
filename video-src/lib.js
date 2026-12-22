@@ -101,13 +101,13 @@ function titleScene(no, title, sub, d = 3.2) {
     }
   };
 }
-/* おわりの シーン。下の 小さな 字は こえの 出典（CC BY 4.0 の きまりで いる。消さない） */
-const CREDIT = 'こえ：HTS voice tohoku-f01　© 2015 東北大学 伊藤・能勢研究室（CC BY 4.0）';
+/* おわりの シーン。下の 小さな 字は こえの 出典（VOICEVOX と No.7 の きまりで いる。消さない） */
+const CREDIT = '音声　VOICEVOX:No.7';
 function endScene(text = 'もんだいを といて みよう！', d = 4) {
   return {
     d, cap: [], draw: t => {
       const u = op(t, 0.1, 0.5);
-      return box(300, 230, 680, 200, { fill: C.purS, st: C.pur, sw: 5, r: 34, op: u }) + T(640, 330, text, { size: 52, c: C.pur, op: u, sc: pulse(t, 0.7, 0.8), w: 660 })
+      return box(230, 225, 820, 210, { fill: C.purS, st: C.pur, sw: 5, r: 34, op: u }) + T(640, 330, text, { size: 52, c: C.pur, op: u, sc: pulse(t, 0.7, 0.8), w: 660 })
         + T(640, 662, CREDIT, { size: 22, c: C.muted, op: u, w: 1200, fw: 500 });
     }
   };
