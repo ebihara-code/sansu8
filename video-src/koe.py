@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""7きゅうの どうがの こえを つくる。say.js の 台本を VOICEVOX の「四国めたん（ノーマル）」で 読み、.check/koe/<動画>_<ばんごう>.wav と koe.js（こえの 長さ）を 書きだす。
+"""7きゅうの どうがの こえを つくる。say.js の 台本を VOICEVOX の「VOICEVOX Nemo 男声3」で 読み、.check/koe/<動画>_<ばんごう>.wav と koe.js（こえの 長さ）を 書きだす。
 つかいかた：
   python3 video-src/koe.py            … 点検して、ぜんぶの こえを つくる（7分くらい）
   python3 video-src/koe.py k7-3 …     … その 動画の こえだけ つくりなおす（ほかの 長さは koe.js に ある もの）
@@ -7,9 +7,9 @@
 いる もの：numpy、node、pyopenjtalk 0.4.1（pip。文の 読みの 点検と 辞書に つかう）と、VOICEVOX の 3つ（どれも GitHub の VOICEVOX の Releases）：
   ・voicevox_core 0.16.4 の Python wheel（pip で 入れる）
   ・onnxruntime-builder の voicevox_onnxruntime-linux-x64-1.17.3.tgz → <KOE_VV>/ort/ に ひらく
-  ・voicevox_vvm 0.16.4 の 0.vvm（四国めたん の 声）→ <KOE_VV>/vvms/ に おく
+  ・voicevox_vvm 0.16.4 の n0.vvm（VOICEVOX Nemo の 声）→ <KOE_VV>/vvms/ に おく
   <KOE_VV> は 環境変数 KOE_VV（はじめは /home/claude/vv）。
-出典：「VOICEVOX:四国めたん」を かならず 出す（lib.js の CREDIT と「おうちの方へ」）。出して おけば 無料で つかえる（規約：https://zunko.jp/con_ongen_kiyaku.html）。"""
+出典：「VOICEVOX Nemo」を かならず 出す（lib.js の CREDIT と「おうちの方へ」）。出して おけば 無料で つかえる（規約：https://voicevox.hiroshiba.jp/nemo/term/）。"""
 import io, json, os, re, subprocess, sys, tempfile, wave
 import numpy as np
 import pyopenjtalk
@@ -17,11 +17,11 @@ import pyopenjtalk
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '.check', 'koe')
 VV = os.environ.get('KOE_VV', '/home/claude/vv')
-VVM, STYLE = '0.vvm', 2         # 四国めたん「ノーマル」
-SPEED, SR = 0.84, 48000         # はやさ：この 声は もとが はやい（1びょうに 8音）ので、6.7音まで ゆっくりにする
+VVM, STYLE = 'n0.vvm', 10002    # VOICEVOX Nemo「男声3」（前の 声：四国めたん は '0.vvm', 2、はやさ 0.84）
+SPEED, SR = 0.80, 48000         # はやさ：この 声は もとが はやい（1びょうに 8.4音）ので、6.7音まで ゆっくりにする
 SENT_GAP = 0.32          # 文と 文の あいだ（びょう）
 LIST_PAUSE = 0.62        # 「3、6、9、12…」のように みじかい ことばを 3つ いじょう ならべる ところの「、」の 間（もとの なんばい）
-TARGET_RMS = 10 ** (-18 / 20)   # 声が 出ている ところの 大きさ（7本とも およそ -18.9 LUFS モノラル＝両方の スピーカーで -15.9）
+TARGET_RMS = 10 ** (-17.5 / 20) # 声が 出ている ところの 大きさ（7本とも およそ -18.9 LUFS モノラル＝両方の スピーカーで -15.9）
 PEAK = 10 ** (-1.5 / 20)
 
 # 機械の 辞書に ない・読みまちがえる ことば
@@ -128,6 +128,24 @@ def clear(k):
     """はっきり読み：算数の ことば（ひとけた・ふたけた・引く・三角形・約数・平行四辺形・直方体…）の ク・ヒ・フ・シ・チ を、息だけの 音に しない"""
     return re.sub(r"_(?=[シチ]'?/?[ヘホカ])", '', re.sub(r'_(?=[クヒフ])', '', k))
 
+KMORA = re.compile(r"_?[^_'/、？][ャュョァィゥェォヮ]?")
+
+def tidy(q, raw, k, short):
+    """読みの はやさと 間を ととのえる：はやすぎる 文は 1びょうに 7.3音まで、はっきり読みで 声に 出した 音は 60ミリびょう いじょう、「、」の 間は 0.65びょうまで（ならべる ところ short は つめて 0.5びょうまで）"""
+    ms = [m for a in q.accent_phrases for m in a.moras]
+    ta, tb = KMORA.findall(raw), KMORA.findall(k)
+    if not len(ta) == len(tb) == len(ms): raise SystemExit(f'音の 数が あわない：{k}')
+    for m, a, b in zip(ms, ta, tb):
+        if a != b: m.vowel_length = max(m.vowel_length, 0.06 * SPEED)
+    q.speed_scale = SPEED * min(1, 7.3 / (len(ms) / sum((m.consonant_length or 0) + m.vowel_length for m in ms) * SPEED))
+    for i, a in enumerate(q.accent_phrases):
+        pm = a.pause_mora
+        if pm is None: continue
+        n = pm['vowel_length'] if isinstance(pm, dict) else pm.vowel_length
+        n = min(n * LIST_PAUSE, 0.5 * q.speed_scale) if i in short else min(n, 0.65 * q.speed_scale)
+        if isinstance(pm, dict): pm['vowel_length'] = n
+        else: pm.vowel_length = n
+
 def list_pauses(sent):
     """「、」の あとの 間を つめる アクセント句の ばんごう。5モーラまでの ことばが「、」で 3つ いじょう つづく ところ"""
     seg, n, k = [], 0, 0          # [モーラ数, その さいごの 句の ばんごう]
@@ -188,7 +206,7 @@ def main():
                     ks = []
                     for t, s in zip(ts, ss):
                         if (t[-1] if t[-1] in END else '') != s['end']: raise ValueError(f'文の おわりが ちがう：{t}')
-                        ks.append((clear(kana(t, s)), [(len(x[0]), x[1] or len(x[0])) for x in s['items'] if x != '、'], list_pauses(s)))
+                        ks.append((kana(t, s), [(len(x[0]), x[1] or len(x[0])) for x in s['items'] if x != '、'], list_pauses(s)))
                     plan[v].append(ks)
                 except ValueError as e: errs.append(f'{v} {i + 1}：{e}')
         n = sum(len(c) for c in say.values())
@@ -203,14 +221,11 @@ def main():
             dur[v] = []
             for i, ks in enumerate(cues):
                 parts = []
-                for k, want, short in ks:
-                    q = syn.create_audio_query_from_kana(k, STYLE); q.speed_scale = SPEED
+                for raw, want, short in ks:
+                    k = clear(raw); q = syn.create_audio_query_from_kana(k, STYLE)
                     got = [(len(a.moras), a.accent) for a in q.accent_phrases]
                     if got != want: raise SystemExit(f'{v} {i + 1} アクセントが 台本と ちがう：{k}\n   VOICEVOX {got}\n   台本 {want}')
-                    for a in short:
-                        pm = q.accent_phrases[a].pause_mora
-                        if isinstance(pm, dict): pm['vowel_length'] *= LIST_PAUSE
-                        else: pm.vowel_length *= LIST_PAUSE
+                    tidy(q, raw, k, short)
                     w = wave.open(io.BytesIO(syn.synthesis(q, STYLE))); assert w.getframerate() == SR // 2 and w.getnchannels() == 1
                     x = trim(up2(np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float64) / 32768))
                     fr = x[:len(x) // 480 * 480].reshape(-1, 480); r = np.sqrt((fr ** 2).mean(1))

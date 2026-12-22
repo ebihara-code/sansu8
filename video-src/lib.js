@@ -101,8 +101,8 @@ function titleScene(no, title, sub, d = 3.2) {
     }
   };
 }
-/* おわりの シーン。下の 小さな 字は こえの 出典（VOICEVOX と 四国めたんの きまりで いる。消さない） */
-const CREDIT = '音声　VOICEVOX:四国めたん';
+/* おわりの シーン。下の 小さな 字は こえの 出典（VOICEVOX Nemo の きまりで いる。消さない） */
+const CREDIT = '音声　VOICEVOX Nemo';
 function endScene(text = 'もんだいを といて みよう！', d = 4) {
   return {
     d, cap: [], draw: t => {
