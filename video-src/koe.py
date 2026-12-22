@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""7きゅうの どうがの こえを つくる。say.js の 台本を VOICEVOX の「No.7（読み聞かせ）」で 読み、.check/koe/<動画>_<ばんごう>.wav と koe.js（こえの 長さ）を 書きだす。
+"""7きゅうの どうがの こえを つくる。say.js の 台本を VOICEVOX の「四国めたん（ノーマル）」で 読み、.check/koe/<動画>_<ばんごう>.wav と koe.js（こえの 長さ）を 書きだす。
 つかいかた：
-  python3 video-src/koe.py            … 点検して、ぜんぶの こえを つくる（4分くらい）
+  python3 video-src/koe.py            … 点検して、ぜんぶの こえを つくる（7分くらい）
   python3 video-src/koe.py k7-3 …     … その 動画の こえだけ つくりなおす（ほかの 長さは koe.js に ある もの）
   python3 video-src/koe.py --check    … 読みの 点検だけ（VOICEVOX は いらない）
 いる もの：numpy、node、pyopenjtalk 0.4.1（pip。文の 読みの 点検と 辞書に つかう）と、VOICEVOX の 3つ（どれも GitHub の VOICEVOX の Releases）：
   ・voicevox_core 0.16.4 の Python wheel（pip で 入れる）
   ・onnxruntime-builder の voicevox_onnxruntime-linux-x64-1.17.3.tgz → <KOE_VV>/ort/ に ひらく
-  ・voicevox_vvm の 6.vvm（No.7 の 声）→ <KOE_VV>/vvms/ に おく
+  ・voicevox_vvm 0.16.4 の 0.vvm（四国めたん の 声）→ <KOE_VV>/vvms/ に おく
   <KOE_VV> は 環境変数 KOE_VV（はじめは /home/claude/vv）。
-出典：「VOICEVOX:No.7」を かならず 出す（lib.js の CREDIT と「おうちの方へ」）。No.7 は 個人の 非商用で つかえる。商用は No.7製作委員会に さきに 相談する（https://voiceseven.com/）。"""
+出典：「VOICEVOX:四国めたん」を かならず 出す（lib.js の CREDIT と「おうちの方へ」）。出して おけば 無料で つかえる（規約：https://zunko.jp/con_ongen_kiyaku.html）。"""
 import io, json, os, re, subprocess, sys, tempfile, wave
 import numpy as np
 import pyopenjtalk
@@ -17,11 +17,11 @@ import pyopenjtalk
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '.check', 'koe')
 VV = os.environ.get('KOE_VV', '/home/claude/vv')
-VVM, STYLE = '6.vvm', 31        # No.7「読み聞かせ」（29 ノーマル、30 アナウンス）
-SPEED, SR = 1.17, 48000         # はやさ：この 声は もとが ゆっくりなので すこし はやめる
+VVM, STYLE = '0.vvm', 2         # 四国めたん「ノーマル」
+SPEED, SR = 0.84, 48000         # はやさ：この 声は もとが はやい（1びょうに 8音）ので、6.7音まで ゆっくりにする
 SENT_GAP = 0.32          # 文と 文の あいだ（びょう）
 LIST_PAUSE = 0.62        # 「3、6、9、12…」のように みじかい ことばを 3つ いじょう ならべる ところの「、」の 間（もとの なんばい）
-TARGET_RMS = 10 ** (-17 / 20)   # 声が 出ている ところの 大きさ（7本とも およそ -19.8 LUFS モノラル＝両方の スピーカーで -16.8）
+TARGET_RMS = 10 ** (-18 / 20)   # 声が 出ている ところの 大きさ（7本とも およそ -18.9 LUFS モノラル＝両方の スピーカーで -15.9）
 PEAK = 10 ** (-1.5 / 20)
 
 # 機械の 辞書に ない・読みまちがえる ことば
@@ -124,6 +124,10 @@ def kana(text, sent):
             out += ('_' if flags[i] else '') + x + ("'" if j + 1 == a else ''); prev = x; i += 1
     return out + ('？' if sent['end'] == '？' else '')
 
+def clear(k):
+    """はっきり読み：算数の ことば（ひとけた・ふたけた・引く・三角形・約数・平行四辺形・直方体…）の ク・ヒ・フ・シ・チ を、息だけの 音に しない"""
+    return re.sub(r"_(?=[シチ]'?/?[ヘホカ])", '', re.sub(r'_(?=[クヒフ])', '', k))
+
 def list_pauses(sent):
     """「、」の あとの 間を つめる アクセント句の ばんごう。5モーラまでの ことばが「、」で 3つ いじょう つづく ところ"""
     seg, n, k = [], 0, 0          # [モーラ数, その さいごの 句の ばんごう]
@@ -184,7 +188,7 @@ def main():
                     ks = []
                     for t, s in zip(ts, ss):
                         if (t[-1] if t[-1] in END else '') != s['end']: raise ValueError(f'文の おわりが ちがう：{t}')
-                        ks.append((kana(t, s), [(len(x[0]), x[1] or len(x[0])) for x in s['items'] if x != '、'], list_pauses(s)))
+                        ks.append((clear(kana(t, s)), [(len(x[0]), x[1] or len(x[0])) for x in s['items'] if x != '、'], list_pauses(s)))
                     plan[v].append(ks)
                 except ValueError as e: errs.append(f'{v} {i + 1}：{e}')
         n = sum(len(c) for c in say.values())

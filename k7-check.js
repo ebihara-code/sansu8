@@ -251,10 +251,10 @@ ok(P.K7U.map(u => u.id).join() === 'k7u1,k7u2,k7u3,k7u4,k7u5,k7u6,k7u7' && P.K7U
         if (nxt - c.a < c.len + 0.35) probs.push(`#${i + 1} こえが おさまらない（${(nxt - c.a).toFixed(2)} < ${c.len}）`);
       });
       const last = V.VIDEOS[vi].scenes[V.VIDEOS[vi].scenes.length - 1].draw(2);
-      if (!last.includes('VOICEVOX:No.7')) probs.push('さいごの 画面に こえの 出典が ない');
+      if (!last.includes('VOICEVOX:四国めたん')) probs.push('さいごの 画面に こえの 出典が ない');
       ok(!probs.length, `${u.v}：こえ ${cs.length}こ（動画の 中）、${total.toFixed(1)}びょう` + (probs.length ? '：' + [...new Set(probs)].slice(0, 4).join(' / ') : ''));
     }
-    ok(html.includes('VOICEVOX:No.7') && html.includes('voiceseven.com'), '「おうちの方へ」に こえの 出典（VOICEVOX:No.7）が ある');
+    ok(html.includes('VOICEVOX:四国めたん') && html.includes('zunko.jp/con_ongen_kiyaku.html'), '「おうちの方へ」に こえの 出典（VOICEVOX:四国めたん）が ある');
     ok(!/speechSynthesis/.test(html) && html.includes('v.muted=!k7Voice;'), 'こえは 動画の 音だけ（端末の 読み上げは つかわない）。「こえ：なし」は 動画の 音を けす');
   }
   const want = { k7u1: { k7decmul: 1, 'k7decword:mul': 1, 'k7decword:price': 1 }, k7u2: { k7decdiv: 1, 'k7decword:div': 1 }, k7u3: { k7area: 1 }, k7u4: { k7vol: 1 }, k7u5: { k7angle: 1 }, k7u6: { k7avg: 1 }, k7u7: { k7mult: 1 } };
