@@ -104,7 +104,8 @@ yarukoto の asobi・eigo のシール（チェックリストのカード）と
 
 アプリを使った日時と時間を、Googleスプレッドシートに送るしくみ（yarukoto リポジトリの `kiroku/`。設定のページ：https://ebihara-code.github.io/yarukoto/kiroku/）。
 
-- 自動切りかえの前にある「利用記録（」の部分で、送り先を設定した端末（localStorage の `kiroku:url`）だけ `/yarukoto/kiroku/kiroku.js` を読みこむ。送り先のURLはリポジトリに書かない。
+- 自動切りかえの前にある「利用記録（」の部分で、`/yarukoto/kiroku/kiroku.js?v=<APP_VER>` を読みこむ。送るのは iPad（ホーム画面のアプリも）と、yarukoto の設定のページで送り先を保存した端末だけ（kiroku.js が決める）。送り先のURLは kiroku.js に組みこんである。
+- yarukoto の kiroku.js が直ったときは、ここの `APP_VER` も上げる（iPadが読みこみなおして、新しい kiroku.js を使うように）。
 - `window.KIROKU_HOOK.skip()` は「きろく」の画面（`#records`）を開いているあいだ true（おうちの人が見ている時間は数えない）。画面のidを変えるときは一緒に直す。
 - 数えかたや送りかたを直すときは、yarukoto の `kiroku/CLAUDE.md` を見る。
 
